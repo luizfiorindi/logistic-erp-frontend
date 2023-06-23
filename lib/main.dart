@@ -1,3 +1,5 @@
+import 'package:autlog_erp_front/screens/home_screen.dart';
+import 'package:autlog_erp_front/screens/login_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -9,12 +11,17 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
+    return MaterialApp(
+      title: 'Autlog ERP',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        primaryColor: Colors.blue,
       ),
+      initialRoute: '/login',
+      routes: {
+        '/': (context) => const HomeScreen(),
+        '/login': (context) => const LoginScreen(),
+      },
     );
   }
 }
