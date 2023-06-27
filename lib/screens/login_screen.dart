@@ -9,10 +9,28 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   bool passVisible = false;
+  String? userError;
+  String? passError;
+  bool isLogged = false;
+  TextEditingController userController = TextEditingController();
+  TextEditingController passController = TextEditingController();
 
   void _togglePassVisible() {
     setState(() {
       passVisible = !passVisible;
+    });
+  }
+
+  void _validaLogin() {
+    setState(() {
+      userError = userController.text.isEmpty ? 'Usuário obrigatório' : null;
+      passError = passController.text.isEmpty ? 'Senha obrigatória' : null;
+      if (userController.text != 'joaozinho.silva' ||
+          passController.text != '1234') {
+        isLogged = false;
+      } else {
+        isLogged = true;
+      }
     });
   }
 
@@ -33,56 +51,77 @@ class _LoginScreenState extends State<LoginScreen> {
         alignment: Alignment.center,
         child: Container(
           width: 270,
-          height: 230,
+          height: 250,
           decoration: const BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(10)),
             color: Colors.white,
           ),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              const Center(
-                child: SizedBox(
-                  width: 250,
-                  height: 40,
-                  child: TextField(
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      labelText: 'Usuário',
+              Padding(
+                padding: const EdgeInsets.all(9.0),
+                child: TextField(
+                  controller: userController,
+                  decoration: InputDecoration(
+                    labelText: 'Usuário',
+                    errorText: userError,
+                    errorMaxLines: 1,
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(9.0),
+                child: TextField(
+                  obscureText: !passVisible,
+                  controller: passController,
+                  decoration: InputDecoration(
+                    border: const OutlineInputBorder(),
+                    labelText: 'Senha',
+                    errorText: passError,
+                    suffixIcon: IconButton(
+                      onPressed: _togglePassVisible,
+                      icon: Icon(passVisible
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined),
+                      tooltip: 'Mostrar senha',
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
-              Center(
+              Padding(
+                padding: const EdgeInsets.all(9.0),
                 child: SizedBox(
-                  width: 250,
+                  width: 254,
                   height: 40,
-                  child: TextField(
-                    obscureText: !passVisible,
-                    decoration: InputDecoration(
-                      border: const OutlineInputBorder(),
-                      labelText: 'Senha',
-                      suffixIcon: IconButton(
-                        onPressed: _togglePassVisible,
-                        icon: Icon(passVisible
-                            ? Icons.visibility_off_outlined
-                            : Icons.visibility_outlined),
-                        tooltip: 'Mostrar senha',
-                      ),
-                    ),
+                  child: ElevatedButton(
+                    onPressed: () {
+                      _validaLogin();
+                      if (isLogged) {
+                        Navigator.popAndPushNamed(context, '/');
+                      } else if (userError == null && passError == null) {
+                        showDialog(
+                            context: context,
+                            builder: (context) {
+                              return AlertDialog(
+                                title: const Text('Login inválido!'),
+                                content:
+                                    const Text('Usuário e ou senha inválidos!'),
+                                actions: [
+                                  TextButton(
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                      child: const Text('Fechar')),
+                                ],
+                              );
+                            });
+                      }
+                    },
+                    child: const Text('Logar'),
                   ),
                 ),
-              ),
-              const SizedBox(height: 30),
-              Center(
-                child: SizedBox(
-                    width: 250,
-                    height: 40,
-                    child: ElevatedButton(
-                      onPressed: () => Navigator.popAndPushNamed(context, '/'),
-                      child: const Text('Logar'),
-                    )),
               )
             ],
           ),

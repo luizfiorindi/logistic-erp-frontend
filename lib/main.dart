@@ -17,7 +17,7 @@ class MainApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         primaryColor: Colors.blue,
       ),
-      initialRoute: '/login',
+      initialRoute: '/',
       routes: {
         '/': (context) => const HomeScreen(),
         '/login': (context) => const LoginScreen(),
