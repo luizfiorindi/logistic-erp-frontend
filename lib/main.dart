@@ -1,9 +1,9 @@
-import 'package:autlog_erp_front/screens/home_screen.dart';
-import 'package:autlog_erp_front/screens/login_screen.dart';
+import 'package:autlog_erp_front/routes/app_module.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(ModularApp(module: AppModule(), child: const MainApp()));
 }
 
 class MainApp extends StatelessWidget {
@@ -11,17 +11,18 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Autlog ERP',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primarySwatch: Colors.blue,
-        primaryColor: Colors.blue,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color.fromARGB(255, 22, 60, 117),
+          brightness: Brightness.light,
+        ),
+        primaryColor: const Color.fromARGB(255, 22, 60, 117),
       ),
-      initialRoute: '/',
-      routes: {
-        '/': (context) => const HomeScreen(),
-        '/login': (context) => const LoginScreen(),
-      },
+      routeInformationParser: Modular.routeInformationParser,
+      routerDelegate: Modular.routerDelegate,
     );
   }
 }

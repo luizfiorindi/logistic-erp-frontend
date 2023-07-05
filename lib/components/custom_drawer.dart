@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
 
-class DrawerComponent extends StatelessWidget {
-  const DrawerComponent({super.key});
+class CustomDrawer extends StatelessWidget {
+  const CustomDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +17,11 @@ class DrawerComponent extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
+                const Image(
+                  image: AssetImage('assets/images/logo-branco.png'),
+                  width: 30,
+                  height: 34,
+                ),
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -34,11 +40,7 @@ class DrawerComponent extends StatelessWidget {
                   ],
                 ),
                 TextButton(
-                  onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                    context,
-                    '/login',
-                    ModalRoute.withName('/'),
-                  ),
+                  onPressed: () => Modular.to.navigate('auth/login'),
                   style: TextButton.styleFrom(
                     foregroundColor: Colors.white,
                   ),

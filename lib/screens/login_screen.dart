@@ -1,4 +1,8 @@
+import 'package:autlog_erp_front/components/custom_appbar_title.dart';
+import 'package:autlog_erp_front/components/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
+
+import 'package:autlog_erp_front/components/custom_text_form_field_password.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -8,38 +12,16 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  bool passVisible = false;
-  String? userError;
-  String? passError;
   bool isLogged = false;
   TextEditingController userController = TextEditingController();
   TextEditingController passController = TextEditingController();
-
-  void _togglePassVisible() {
-    setState(() {
-      passVisible = !passVisible;
-    });
-  }
-
-  void _validaLogin() {
-    setState(() {
-      userError = userController.text.isEmpty ? 'Usuário obrigatório' : null;
-      passError = passController.text.isEmpty ? 'Senha obrigatória' : null;
-      if (userController.text != 'joaozinho.silva' ||
-          passController.text != '1234') {
-        isLogged = false;
-      } else {
-        isLogged = true;
-      }
-    });
-  }
+  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Login'),
-        centerTitle: true,
+        title: const CustomAppBarTitle(title: 'Login'),
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -50,80 +32,70 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         alignment: Alignment.center,
         child: Container(
-          width: 270,
-          height: 250,
+          width: 275,
+          height: 265,
           decoration: const BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(10)),
             color: Colors.white,
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(9.0),
-                child: TextField(
-                  controller: userController,
-                  decoration: InputDecoration(
+          child: Form(
+            key: _formKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  CustomTextFormField(
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Usuário obrigatório';
+                      }
+                      return null;
+                    },
+                    controller: userController,
                     labelText: 'Usuário',
-                    errorText: userError,
-                    errorMaxLines: 1,
-                    border: const OutlineInputBorder(),
+                    prefixIcon: const Icon(Icons.person),
                   ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(9.0),
-                child: TextField(
-                  obscureText: !passVisible,
-                  controller: passController,
-                  decoration: InputDecoration(
-                    border: const OutlineInputBorder(),
-                    labelText: 'Senha',
-                    errorText: passError,
-                    suffixIcon: IconButton(
-                      onPressed: _togglePassVisible,
-                      icon: Icon(passVisible
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined),
-                      tooltip: 'Mostrar senha',
+                  Column(
+                    children: [
+                      CustomTextFormFieldPassword(
+                        labelText: 'Senha',
+                        tooltip: 'Mostrar Senha',
+                        passController: passController,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Senha obrigatória';
+                          }
+                          return null;
+                        },
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          TextButton(
+                            onPressed: () {},
+                            child: const Text('Alterar Senha'),
+                          ),
+                          TextButton(
+                            onPressed: () {},
+                            child: const Text('Esqueceu a Senha?'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    width: 259,
+                    height: 40,
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      child: const Text('Logar'),
                     ),
                   ),
-                ),
+                ],
               ),
-              Padding(
-                padding: const EdgeInsets.all(9.0),
-                child: SizedBox(
-                  width: 254,
-                  height: 40,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      _validaLogin();
-                      if (isLogged) {
-                        Navigator.popAndPushNamed(context, '/');
-                      } else if (userError == null && passError == null) {
-                        showDialog(
-                            context: context,
-                            builder: (context) {
-                              return AlertDialog(
-                                title: const Text('Login inválido!'),
-                                content:
-                                    const Text('Usuário e ou senha inválidos!'),
-                                actions: [
-                                  TextButton(
-                                      onPressed: () {
-                                        Navigator.pop(context);
-                                      },
-                                      child: const Text('Fechar')),
-                                ],
-                              );
-                            });
-                      }
-                    },
-                    child: const Text('Logar'),
-                  ),
-                ),
-              )
-            ],
+            ),
           ),
         ),
       ),

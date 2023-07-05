@@ -1,4 +1,5 @@
-import 'package:autlog_erp_front/components/drawer_component.dart';
+import 'package:autlog_erp_front/components/custom_appbar_title.dart';
+import 'package:autlog_erp_front/components/custom_drawer.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -8,10 +9,9 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Home'),
-        centerTitle: true,
+        title: const CustomAppBarTitle(title: 'Home'),
       ),
-      drawer: const DrawerComponent(),
+      drawer: const CustomDrawer(),
     );
   }
 }
