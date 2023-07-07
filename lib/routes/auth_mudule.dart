@@ -5,8 +5,11 @@ class AuthModule extends Module {
   @override
   List<Bind> get binds => [];
 
+  static const mainRoute = '/auth';
+  static const login = '/login';
+
   @override
   List<ModularRoute> get routes => [
-        ChildRoute('/login', child: (context, args) => const LoginScreen()),
+        ChildRoute(login, child: (context, args) => const LoginScreen()),
       ];
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
@@ -40,7 +39,7 @@ class CustomDrawer extends StatelessWidget {
                   ],
                 ),
                 TextButton(
-                  onPressed: () => Modular.to.navigate('auth/login'),
+                  onPressed: () => () {},
                   style: TextButton.styleFrom(
                     foregroundColor: Colors.white,
                   ),

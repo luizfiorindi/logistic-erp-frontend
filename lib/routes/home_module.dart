@@ -5,8 +5,10 @@ class HomeModule extends Module {
   @override
   List<Bind> get binds => [];
 
+  static const mainRoute = '/';
+
   @override
   List<ModularRoute> get routes => [
-        ChildRoute('/', child: (context, args) => const HomeScreen()),
+        ChildRoute(mainRoute, child: (context, args) => const HomeScreen()),
       ];
 }

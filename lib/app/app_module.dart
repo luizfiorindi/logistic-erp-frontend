@@ -9,8 +9,8 @@ class AppModule extends Module {
 
   @override
   List<ModularRoute> get routes => [
-        ModuleRoute('/', module: HomeModule()),
-        ModuleRoute('/auth', module: AuthModule()),
+        ModuleRoute(HomeModule.mainRoute, module: HomeModule()),
+        ModuleRoute(AuthModule.mainRoute, module: AuthModule()),
         WildcardRoute(child: (context, args) => const NotFoundPageScreen()),
       ];
 }

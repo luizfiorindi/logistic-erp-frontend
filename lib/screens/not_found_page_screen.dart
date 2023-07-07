@@ -1,3 +1,4 @@
+import 'package:autlog_erp_front/routes/home_module.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
@@ -28,7 +29,7 @@ class NotFoundPageScreen extends StatelessWidget {
               ),
             ),
             IconButton(
-              onPressed: () => Modular.to.navigate('/'),
+              onPressed: () => Modular.to.navigate(HomeModule.mainRoute),
               icon: const Icon(Icons.home),
               color: Colors.white,
               iconSize: 45,
