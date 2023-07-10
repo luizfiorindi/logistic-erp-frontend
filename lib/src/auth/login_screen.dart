@@ -1,8 +1,8 @@
-import 'package:autlog_erp_front/components/custom_appbar_title.dart';
-import 'package:autlog_erp_front/components/custom_text_form_field.dart';
+import 'package:autlog_erp_front/src/components/custom_appbar_title.dart';
+import 'package:autlog_erp_front/src/components/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 
-import 'package:autlog_erp_front/components/custom_text_form_field_password.dart';
+import 'package:autlog_erp_front/src/components/custom_text_form_field_password.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

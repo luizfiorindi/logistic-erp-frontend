@@ -1,5 +1,5 @@
-import 'package:autlog_erp_front/components/custom_appbar_title.dart';
-import 'package:autlog_erp_front/components/custom_drawer.dart';
+import 'package:autlog_erp_front/src/components/custom_appbar_title.dart';
+import 'package:autlog_erp_front/src/components/custom_drawer.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatelessWidget {
