@@ -9,6 +9,8 @@ class CustomTextFormField extends StatelessWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.hintText,
+    this.onChanged,
+    this.errorText,
   });
 
   final String? Function(String? text)? validator;
@@ -17,18 +19,22 @@ class CustomTextFormField extends StatelessWidget {
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final String? hintText;
+  final Function(String? value)? onChanged;
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       validator: validator,
       controller: controller,
+      onChanged: onChanged,
       decoration: InputDecoration(
         labelText: labelText,
         border: const OutlineInputBorder(),
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
         hintText: hintText,
+        errorText: errorText,
       ),
     );
   }

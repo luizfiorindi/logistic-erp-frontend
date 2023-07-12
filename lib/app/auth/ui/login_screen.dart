@@ -1,8 +1,12 @@
-import 'package:autlog_erp_front/src/components/custom_appbar_title.dart';
-import 'package:autlog_erp_front/src/components/custom_text_form_field.dart';
+import 'package:autlog_erp_front/app/auth/domain/login_controller.dart';
+import 'package:autlog_erp_front/app/auth/domain/login_state.dart';
+import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
+import 'package:autlog_erp_front/app/components/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 
-import 'package:autlog_erp_front/src/components/custom_text_form_field_password.dart';
+import 'package:autlog_erp_front/app/components/custom_text_form_field_password.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_modular/flutter_modular.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -12,10 +16,11 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  bool isLogged = false;
   TextEditingController userController = TextEditingController();
   TextEditingController passController = TextEditingController();
+
   final _formKey = GlobalKey<FormState>();
+  final loginController = Modular.get<LoginController>();
 
   @override
   Widget build(BuildContext context) {
@@ -47,28 +52,18 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   CustomTextFormField(
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Usuário obrigatório';
-                      }
-                      return null;
-                    },
-                    controller: userController,
+                    validator: (text) => loginController.validaUsuario(text),
                     labelText: 'Usuário',
                     prefixIcon: const Icon(Icons.person),
+                    controller: userController,
                   ),
                   Column(
                     children: [
                       CustomTextFormFieldPassword(
+                        validator: (text) => loginController.validaSenha(text),
                         labelText: 'Senha',
                         tooltip: 'Mostrar Senha',
-                        passController: passController,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Senha obrigatória';
-                          }
-                          return null;
-                        },
+                        controller: passController,
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -88,9 +83,25 @@ class _LoginScreenState extends State<LoginScreen> {
                   SizedBox(
                     width: 259,
                     height: 40,
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: const Text('Logar'),
+                    child: BlocBuilder<LoginController, LoginState>(
+                      bloc: loginController,
+                      builder: (_, state) => ElevatedButton(
+                        onPressed: state is LoginLoading
+                            ? null
+                            : () {
+                                if (!_formKey.currentState!.validate()) return;
+                                loginController.setLogin(
+                                    userController.text, passController.text);
+                                _formKey.currentState!.reset();
+                              },
+                        child: state is LoginLoading
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(),
+                              )
+                            : const Text('Logar'),
+                      ),
                     ),
                   ),
                 ],

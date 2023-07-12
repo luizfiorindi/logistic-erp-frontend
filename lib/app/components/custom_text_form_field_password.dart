@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
 
 class CustomTextFormFieldPassword extends StatefulWidget {
-  const CustomTextFormFieldPassword(
-      {super.key,
-      this.labelText,
-      this.tooltip,
-      this.passController,
-      this.validator});
+  const CustomTextFormFieldPassword({
+    super.key,
+    this.labelText,
+    this.tooltip,
+    this.controller,
+    this.validator,
+    this.onChanged,
+    this.errorText,
+  });
 
-  final TextEditingController? passController;
+  final TextEditingController? controller;
   final String? labelText;
   final String? tooltip;
   final String? Function(String? text)? validator;
+  final Function(String? value)? onChanged;
+  final String? errorText;
 
   @override
   State<CustomTextFormFieldPassword> createState() =>
@@ -32,12 +37,14 @@ class _CustomTextFormFieldPasswordState
   Widget build(BuildContext context) {
     return TextFormField(
       obscureText: !passVisible,
-      controller: widget.passController,
+      controller: widget.controller,
       validator: widget.validator,
+      onChanged: widget.onChanged,
       decoration: InputDecoration(
         border: const OutlineInputBorder(),
         labelText: widget.labelText,
         prefixIcon: const Icon(Icons.vpn_key),
+        errorText: widget.errorText,
         suffixIcon: IconButton(
           onPressed: _togglePassVisible,
           icon: Icon(passVisible

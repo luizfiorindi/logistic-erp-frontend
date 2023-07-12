@@ -1,4 +1,4 @@
-import 'package:autlog_erp_front/src/home/home_module.dart';
+import 'package:autlog_erp_front/app/home/home_module.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
