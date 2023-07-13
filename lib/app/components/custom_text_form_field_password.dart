@@ -9,6 +9,7 @@ class CustomTextFormFieldPassword extends StatefulWidget {
     this.validator,
     this.onChanged,
     this.errorText,
+    this.isDense,
   });
 
   final TextEditingController? controller;
@@ -17,6 +18,7 @@ class CustomTextFormFieldPassword extends StatefulWidget {
   final String? Function(String? text)? validator;
   final Function(String? value)? onChanged;
   final String? errorText;
+  final bool? isDense;
 
   @override
   State<CustomTextFormFieldPassword> createState() =>
@@ -45,6 +47,7 @@ class _CustomTextFormFieldPasswordState
         labelText: widget.labelText,
         prefixIcon: const Icon(Icons.vpn_key),
         errorText: widget.errorText,
+        isDense: widget.isDense,
         suffixIcon: IconButton(
           onPressed: _togglePassVisible,
           icon: Icon(passVisible

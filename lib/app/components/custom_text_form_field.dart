@@ -11,6 +11,7 @@ class CustomTextFormField extends StatelessWidget {
     this.hintText,
     this.onChanged,
     this.errorText,
+    this.isDense,
   });
 
   final String? Function(String? text)? validator;
@@ -21,6 +22,7 @@ class CustomTextFormField extends StatelessWidget {
   final String? hintText;
   final Function(String? value)? onChanged;
   final String? errorText;
+  final bool? isDense;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +37,7 @@ class CustomTextFormField extends StatelessWidget {
         suffixIcon: suffixIcon,
         hintText: hintText,
         errorText: errorText,
+        isDense: isDense,
       ),
     );
   }
