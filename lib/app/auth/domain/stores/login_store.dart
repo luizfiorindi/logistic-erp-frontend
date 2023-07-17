@@ -1,5 +1,6 @@
 import 'package:autlog_erp_front/app/auth/data/auth_repository.dart';
 import 'package:autlog_erp_front/app/auth/domain/auth_user.dart';
+import 'package:autlog_erp_front/app/auth/domain/errors/auth_errors.dart';
 import 'package:autlog_erp_front/app/auth/domain/states/login_state.dart';
 import 'package:autlog_erp_front/app/auth/domain/stores/auth_store.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,13 +12,13 @@ class LoginStore extends Cubit<LoginState> {
   AuthRepository repository = Modular.get<AuthRepository>();
   AuthStore authStore = Modular.get<AuthStore>();
 
-  void setLogin(String user, String pass) async {
+  Future<void> setLogin(String user, String pass) async {
     emit(LoginLoading());
     try {
       AuthUser userResponse = await repository.getLogin(user, pass);
       authStore.setLogin(userResponse);
       emit(LoginSuccess());
-    } on Exception catch (e) {
+    } on LoginError catch (e) {
       emit(LoginFailure(e.toString()));
     }
   }

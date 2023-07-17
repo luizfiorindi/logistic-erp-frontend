@@ -97,9 +97,22 @@ class _LoginScreenState extends State<LoginScreen> {
                                 SnackBar(
                                   backgroundColor:
                                       Theme.of(context).colorScheme.error,
-                                  content: Text(
-                                    state.message,
-                                    textAlign: TextAlign.center,
+                                  content: Center(
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.error_outline,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onPrimary),
+                                        const SizedBox(
+                                          width: 5,
+                                        ),
+                                        Text(
+                                          state.message,
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               );
