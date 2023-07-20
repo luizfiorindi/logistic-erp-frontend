@@ -2,6 +2,7 @@ import 'package:autlog_erp_front/app/auth/domain/stores/login_store.dart';
 import 'package:autlog_erp_front/app/auth/domain/states/login_state.dart';
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field.dart';
+import 'package:autlog_erp_front/app/home/domain/routes/home_routes.dart';
 import 'package:flutter/material.dart';
 
 import 'package:autlog_erp_front/app/components/custom_text_form_field_password.dart';
@@ -97,7 +98,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                 SnackBar(
                                   backgroundColor:
                                       Theme.of(context).colorScheme.error,
-                                  content: Center(
+                                  behavior: SnackBarBehavior.floating,
+                                  width: MediaQuery.sizeOf(context).width * 0.5,
+                                  content: Container(
+                                    alignment: Alignment.center,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 30),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
@@ -108,14 +114,20 @@ class _LoginScreenState extends State<LoginScreen> {
                                         const SizedBox(
                                           width: 5,
                                         ),
-                                        Text(
-                                          state.message,
+                                        Expanded(
+                                          child: Text(
+                                            state.message,
+                                          ),
                                         ),
                                       ],
                                     ),
                                   ),
                                 ),
                               );
+                            }
+                            if (state is LoginSuccess) {
+                              Modular.to.navigate(
+                                  '${HomeRoute.main}${HomeRoute.home}');
                             }
                           },
                           child: BlocBuilder<LoginStore, LoginState>(

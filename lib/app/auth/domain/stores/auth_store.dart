@@ -1,4 +1,4 @@
-import 'package:autlog_erp_front/app/auth/domain/auth_user.dart';
+import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
 import 'package:autlog_erp_front/app/auth/domain/states/auth_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
