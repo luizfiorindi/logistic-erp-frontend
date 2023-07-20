@@ -5,7 +5,7 @@ import 'package:dio/dio.dart';
 
 class DioHttpService implements HttpService {
   DioHttpService() : dio = Dio() {
-    dio.options.baseUrl = '';
+    dio.options.baseUrl = 'http://localhost:5000/';
     dio.options.connectTimeout = const Duration(seconds: 5);
     dio.options.receiveTimeout = const Duration(seconds: 5);
   }
@@ -16,15 +16,23 @@ class DioHttpService implements HttpService {
   Future<HttpOutput> get(String url) async {
     try {
       final response = await dio.get(url);
-      final output = HttpOutput(
+      return HttpOutput(
         data: response.data,
         headers: response.headers.toString(),
         statusCode: response.statusCode,
         statusMessage: response.statusMessage,
       );
-      return output;
-    } on DioException {
-      throw RequestError();
+    } on DioException catch (e) {
+      if (e.response != null) {
+        return HttpOutput(
+          data: e.response!.data,
+          headers: e.response!.headers.toString(),
+          statusCode: e.response!.statusCode,
+          statusMessage: e.response!.statusMessage,
+        );
+      } else {
+        throw RequestError();
+      }
     }
   }
 
@@ -34,15 +42,23 @@ class DioHttpService implements HttpService {
     try {
       final response =
           await dio.post(url, data: data, options: Options(headers: header));
-      final output = HttpOutput(
+      return HttpOutput(
         data: response.data,
         headers: response.headers.toString(),
         statusCode: response.statusCode,
         statusMessage: response.statusMessage,
       );
-      return output;
-    } on DioException {
-      throw RequestError();
+    } on DioException catch (e) {
+      if (e.response != null) {
+        return HttpOutput(
+          data: e.response!.data,
+          headers: e.response!.headers.toString(),
+          statusCode: e.response!.statusCode,
+          statusMessage: e.response!.statusMessage,
+        );
+      } else {
+        throw RequestError();
+      }
     }
   }
 }
