@@ -20,7 +20,21 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
-        color: Theme.of(context).primaryColor,
-        child: const Center(child: LinearProgressIndicator()));
+      color: Theme.of(context).primaryColor,
+      child: const Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Image(
+            image: AssetImage('assets/images/logo-branco.png'),
+            height: 200,
+            width: 195,
+          ),
+          SizedBox(
+            height: 50,
+          ),
+          SizedBox(width: 400, child: LinearProgressIndicator()),
+        ],
+      ),
+    );
   }
 }
