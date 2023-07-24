@@ -1,4 +1,5 @@
 import 'package:autlog_erp_front/app/auth/auth_mudule.dart';
+import 'package:autlog_erp_front/app/auth/domain/middlewares/auth_guard.dart';
 import 'package:autlog_erp_front/app/auth/domain/routes/auth_routes.dart';
 import 'package:autlog_erp_front/app/components/splash_screen.dart';
 import 'package:autlog_erp_front/app/home/domain/routes/home_routes.dart';
@@ -20,7 +21,8 @@ class AppModule extends Module {
   @override
   List<ModularRoute> get routes => [
         ChildRoute('/', child: (_, __) => const SplashScreen()),
-        ModuleRoute(HomeRoute.main, module: HomeModule()),
+        ModuleRoute(HomeRoute.main,
+            module: HomeModule(), guards: [AuthGuard()]),
         ModuleRoute(AuthRoute.main, module: AuthModule()),
         WildcardRoute(child: (_, __) => const NotFoundPageScreen()),
       ];

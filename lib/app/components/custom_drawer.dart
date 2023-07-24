@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
+
+import '../auth/domain/routes/auth_routes.dart';
 
 class CustomDrawer extends StatelessWidget {
-  const CustomDrawer({super.key});
+  const CustomDrawer({this.user, super.key});
+
+  final String? user;
 
   @override
   Widget build(BuildContext context) {
@@ -21,29 +26,30 @@ class CustomDrawer extends StatelessWidget {
                   width: 30,
                   height: 34,
                 ),
-                const Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
                       Icons.person,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.onPrimary,
                       size: 18,
                     ),
-                    SizedBox(width: 5),
+                    const SizedBox(width: 5),
                     Text(
-                      'JOAOZINHO.SILVA',
+                      user ?? 'Usuário',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.onPrimary,
                       ),
                     ),
                   ],
                 ),
                 TextButton(
-                  onPressed: () => () {},
+                  onPressed: () => Modular.to
+                      .navigate('${AuthRoute.main}${AuthRoute.logout}'),
                   style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
                   ),
-                  child: const Text('Sair'),
+                  child: Text(user != null ? 'Sair' : 'Logar'),
                 ),
               ],
             ),
