@@ -8,3 +8,14 @@ class LoginError implements Exception {
     return _message;
   }
 }
+
+class AlteraSenhaError implements Exception {
+  AlteraSenhaError(this._message);
+
+  final String _message;
+
+  @override
+  String toString() {
+    return _message;
+  }
+}
