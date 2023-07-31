@@ -9,6 +9,8 @@ import 'package:autlog_erp_front/app/services/errors/http_errors.dart';
 import 'package:autlog_erp_front/app/services/http_service.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
+import '../domain/entities/login.dart';
+
 class AuthRepositoryAPI implements AuthRepository {
   final httpService = Modular.get<HttpService>();
 
@@ -30,16 +32,17 @@ class AuthRepositoryAPI implements AuthRepository {
   }
 
   @override
-  Future<AuthUser> getLogin(String user, String pass) async {
-    final data = jsonEncode({'id_usuario': user, 'senha': pass});
+  Future<AuthUser> getLogin(Login login) async {
+    final data = login.toJson();
     try {
       final output = await httpService.post('/login', data, null);
 
       if (output.statusCode == 200) {
+        final loginData = Login.fromJson(output.data);
         return AuthUser(
-          usuario: user.toUpperCase(),
-          accessToken: output.data['access_token'],
-          refreshToken: output.data['refresh_token'],
+          usuario: login.idUsuario.toString().toUpperCase(),
+          accessToken: loginData.accessToken,
+          refreshToken: loginData.refreshToken,
         );
       } else {
         throw LoginError(output.data['msg'].toString());

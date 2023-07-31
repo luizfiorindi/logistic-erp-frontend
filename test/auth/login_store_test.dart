@@ -3,6 +3,7 @@ import 'package:autlog_erp_front/app/auth/auth_mudule.dart';
 import 'package:autlog_erp_front/app/auth/data/auth_repository.dart';
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
 import 'package:autlog_erp_front/app/auth/data/models/user_access.dart';
+import 'package:autlog_erp_front/app/auth/domain/entities/login.dart';
 import 'package:autlog_erp_front/app/auth/domain/errors/auth_errors.dart';
 import 'package:autlog_erp_front/app/auth/domain/states/login_state.dart';
 import 'package:autlog_erp_front/app/auth/domain/stores/auth_store.dart';
@@ -85,6 +86,20 @@ const accessJson = {
 void main() {
   final authRepositoryMock = MockRepository();
 
+  final loginValid = Login(
+      idUsuario: 'user.teste',
+      senha: '1234',
+      id: -1,
+      accessToken: '',
+      refreshToken: '');
+
+  final loginInValid = Login(
+      idUsuario: 'invalid.teste',
+      senha: '0000',
+      id: -1,
+      accessToken: '',
+      refreshToken: '');
+
   setUpAll(() {
     initModules([
       AppModule(),
@@ -93,14 +108,14 @@ void main() {
       Bind.factory<AuthRepository>((i) => authRepositoryMock),
     ]);
     when(
-      () => authRepositoryMock.getLogin('user.teste', '1234'),
+      () => authRepositoryMock.getLogin(loginValid),
     ).thenAnswer((_) async => AuthUser(
           usuario: 'user.teste',
           accessToken: 'djfhdgfhdj',
           refreshToken: 'jdjfuejdb',
         ));
     when(
-      () => authRepositoryMock.getLogin('invalid.teste', '0000'),
+      () => authRepositoryMock.getLogin(loginInValid),
     ).thenThrow(LoginError('Usuário e ou senha inválidos'));
 
     when(
@@ -111,14 +126,14 @@ void main() {
   test('Deve fazer o login com usuário válido', () async {
     LoginStore loginAuth = Modular.get<LoginStore>();
     AuthStore authStore = Modular.get<AuthStore>();
-    await loginAuth.setLogin('user.teste', '1234');
+    await loginAuth.setLogin(loginValid);
     expect(loginAuth.state, isInstanceOf<LoginSuccess>());
     expect(authStore.user, isNotNull);
   });
 
   test('Não deve fazer um login com usuário inválido', () async {
     LoginStore loginAuth = Modular.get<LoginStore>();
-    await loginAuth.setLogin('invalid.teste', '0000');
+    await loginAuth.setLogin(loginInValid);
     expect(loginAuth.state, isInstanceOf<LoginFailure>());
   });
 }

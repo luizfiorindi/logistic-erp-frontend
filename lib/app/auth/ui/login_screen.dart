@@ -1,6 +1,9 @@
+import 'package:autlog_erp_front/app/auth/domain/entities/login.dart';
+import 'package:autlog_erp_front/app/auth/domain/routes/auth_routes.dart';
 import 'package:autlog_erp_front/app/auth/domain/stores/login_store.dart';
 import 'package:autlog_erp_front/app/auth/domain/states/login_state.dart';
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
+import 'package:autlog_erp_front/app/components/custom_snack_bar.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field.dart';
 import 'package:autlog_erp_front/app/home/domain/routes/home_routes.dart';
 import 'package:flutter/material.dart';
@@ -17,11 +20,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  TextEditingController userController = TextEditingController();
-  TextEditingController passController = TextEditingController();
-
   final _formKey = GlobalKey<FormState>();
   final loginStore = Modular.get<LoginStore>();
+  final login = Login.empty();
 
   @override
   Widget build(BuildContext context) {
@@ -55,27 +56,28 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     CustomTextFormField(
-                      validator: (text) => loginStore.validaUsuario(text),
+                      validator: (_) => login.idUsuario.validator(),
                       labelText: 'Usuário',
                       prefixIcon: const Icon(Icons.person),
-                      controller: userController,
+                      onChanged: (value) => login.setIdUsuario(value),
                       isDense: true,
                     ),
                     const SizedBox(height: 10),
                     Column(
                       children: [
                         CustomTextFormFieldPassword(
-                          validator: (text) => loginStore.validaSenha(text),
+                          validator: (_) => login.senha.validator(),
                           labelText: 'Senha',
                           tooltip: 'Mostrar Senha',
-                          controller: passController,
+                          onChanged: (value) => login.setSenha(value),
                           isDense: true,
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
                             TextButton(
-                              onPressed: () {},
+                              onPressed: () => Modular.to.pushNamed(
+                                  '${AuthRoute.main}${AuthRoute.alteraSenha}'),
                               child: const Text('Alterar Senha'),
                             ),
                             TextButton(
@@ -95,34 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           listener: (context, state) {
                             if (state is LoginFailure) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  backgroundColor:
-                                      Theme.of(context).colorScheme.error,
-                                  behavior: SnackBarBehavior.floating,
-                                  width: MediaQuery.sizeOf(context).width * 0.5,
-                                  content: Container(
-                                    alignment: Alignment.center,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 30),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(Icons.error_outline,
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .onPrimary),
-                                        const SizedBox(
-                                          width: 5,
-                                        ),
-                                        Expanded(
-                                          child: Text(
-                                            state.message,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
+                                customSnackBarError(context, state.message),
                               );
                             }
                             if (state is LoginSuccess) {
@@ -139,9 +114,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       if (!_formKey.currentState!.validate()) {
                                         return;
                                       }
-                                      loginStore.setLogin(userController.text,
-                                          passController.text);
-                                      _formKey.currentState!.reset();
+                                      loginStore.setLogin(login);
                                     },
                               child: state is LoginLoading
                                   ? const SizedBox(
