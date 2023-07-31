@@ -1,4 +1,5 @@
 import 'package:autlog_erp_front/app/auth/domain/entities/altera_senha.dart';
+import 'package:autlog_erp_front/app/auth/domain/routes/auth_routes.dart';
 import 'package:autlog_erp_front/app/auth/domain/states/alterar_senha_state.dart';
 import 'package:autlog_erp_front/app/auth/domain/stores/alterar_senha_store.dart';
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
@@ -39,6 +40,7 @@ class _AlteraSenhaScreenState extends State<AlteraSenhaScreen> {
           if (state is AlterarSenhaSuccess) {
             ScaffoldMessenger.of(context)
                 .showSnackBar(customSnackBarSuccess(context, state.message));
+            Modular.to.navigate('${AuthRoute.main}${AuthRoute.login}');
           }
         },
         child: Form(

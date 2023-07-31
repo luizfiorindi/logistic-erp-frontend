@@ -3,9 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   late AlteraSenha alteraSenha;
-  setUp(() {
-    alteraSenha = AlteraSenha.empty();
-  });
+  setUp(() => alteraSenha = AlteraSenha.empty());
 
   test('Deve validar o campo usuário', () {
     alteraSenha.setIdUsuario('usuario.teste');
@@ -69,5 +67,15 @@ void main() {
     final validaReNovaSenha = alteraSenha.validaRedigiteNovaSenha();
     expect(
         validaReNovaSenha, 'Redigite Nova Senha deve ser igual à Nova Senha');
+  });
+
+  test('Deve converter Altera Senha para Json', () {
+    alteraSenha.setIdUsuario('user.test');
+    alteraSenha.setSenha('12345');
+    alteraSenha.setNovaSenha('54321');
+    final alteraSenhaJson = alteraSenha.toJson();
+    expect(alteraSenhaJson['id_usuario'], 'user.test');
+    expect(alteraSenhaJson['senha'], '12345');
+    expect(alteraSenhaJson['nova_senha'], '54321');
   });
 }
