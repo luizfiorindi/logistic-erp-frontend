@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:autlog_erp_front/app/auth/domain/entities/login.dart';
 import 'package:flutter_test/flutter_test.dart';
 
