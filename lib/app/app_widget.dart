@@ -16,8 +16,7 @@ class AppWidget extends StatelessWidget {
         ),
         primaryColor: const Color.fromRGBO(22, 60, 117, 1.0),
       ),
-      routeInformationParser: Modular.routeInformationParser,
-      routerDelegate: Modular.routerDelegate,
+      routerConfig: Modular.routerConfig,
     );
   }
 }

@@ -11,18 +11,21 @@ import 'package:flutter_modular/flutter_modular.dart';
 
 class AuthModule extends Module {
   @override
-  List<Bind> get binds => [
-        Bind.singleton((i) => AuthStore(), export: true),
-        Bind.factory<AuthRepository>((i) => AuthRepositoryAPI()),
-        Bind.lazySingleton((i) => LoginStore(i(), i())),
-        Bind.lazySingleton((i) => AlterarSenhaStore(i())),
-      ];
+  void binds(i) {
+    i.add<AuthRepository>(AuthRepositoryAPI.new);
+    i.addLazySingleton(LoginStore.new);
+    i.addLazySingleton(AlterarSenhaStore.new);
+  }
 
   @override
-  List<ModularRoute> get routes => [
-        ChildRoute(AuthRoute.login, child: (_, __) => const LoginScreen()),
-        ChildRoute(AuthRoute.logout, child: (_, __) => const LogOutScreen()),
-        ChildRoute(AuthRoute.alteraSenha,
-            child: (_, __) => const AlteraSenhaScreen()),
-      ];
+  void exportedBinds(i) {
+    i.addSingleton(AuthStore.new);
+  }
+
+  @override
+  void routes(r) {
+    r.child(AuthRoute.login, child: (_) => const LoginScreen());
+    r.child(AuthRoute.logout, child: (_) => const LogOutScreen());
+    r.child(AuthRoute.alteraSenha, child: (_) => const AlteraSenhaScreen());
+  }
 }

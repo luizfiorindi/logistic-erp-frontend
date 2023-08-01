@@ -4,7 +4,7 @@ import 'package:flutter_modular/flutter_modular.dart';
 
 class HomeModule extends Module {
   @override
-  List<ModularRoute> get routes => [
-        ChildRoute(HomeRoute.home, child: (_, __) => HomeScreen()),
-      ];
+  void routes(r) {
+    r.child(HomeRoute.home, child: (_) => HomeScreen());
+  }
 }

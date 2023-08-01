@@ -11,19 +11,18 @@ import 'package:flutter_modular/flutter_modular.dart';
 
 class AppModule extends Module {
   @override
-  List<Bind> get binds => [
-        Bind.factory<HttpService>((i) => DioHttpService()),
-      ];
+  void binds(i) {
+    i.add<HttpService>(DioHttpService.new);
+  }
 
   @override
   List<Module> get imports => [AuthModule()];
 
   @override
-  List<ModularRoute> get routes => [
-        ChildRoute('/', child: (_, __) => const SplashScreen()),
-        ModuleRoute(HomeRoute.main,
-            module: HomeModule(), guards: [AuthGuard()]),
-        ModuleRoute(AuthRoute.main, module: AuthModule()),
-        WildcardRoute(child: (_, __) => const NotFoundPageScreen()),
-      ];
+  void routes(r) {
+    r.child('/', child: (_) => const SplashScreen());
+    r.module(HomeRoute.main, module: HomeModule(), guards: [AuthGuard()]);
+    r.module(AuthRoute.main, module: AuthModule());
+    r.wildcard(child: (_) => const NotFoundPageScreen());
+  }
 }
