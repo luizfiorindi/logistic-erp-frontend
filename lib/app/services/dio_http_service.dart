@@ -1,3 +1,5 @@
+import 'package:autlog_erp_front/app/auth/data/auth_repository.dart';
+import 'package:autlog_erp_front/app/auth/domain/errors/auth_errors.dart';
 import 'package:autlog_erp_front/app/auth/domain/stores/auth_store.dart';
 import 'package:autlog_erp_front/app/services/errors/http_errors.dart';
 import 'package:autlog_erp_front/app/services/http_output.dart';
@@ -14,11 +16,31 @@ class DioHttpService implements HttpService {
       onRequest: (options, handler) {
         final authStore = Modular.get<AuthStore>();
         if (authStore.user != null) {
-          options.headers = {
-            'Authorization': 'Bearer ${authStore.user!.accessToken}'
-          };
+          options.headers['Authorization'] =
+              'Bearer ${authStore.user!.accessToken}';
         }
         return handler.next(options);
+      },
+      onError: (e, handler) async {
+        if (e.response?.statusCode == 401) {
+          final authRepository = Modular.get<AuthRepository>();
+          final authStore = Modular.get<AuthStore>();
+          final authUser = authStore.user;
+          if (authUser != null) {
+            try {
+              final newAuthUser = await authRepository.atualizaToken(authUser);
+              authStore.setLogin(newAuthUser);
+              e.requestOptions.headers['Authorization'] =
+                  'Bearer ${newAuthUser.accessToken}';
+              handler.resolve(await dio.fetch(e.requestOptions));
+            } on AtualizaTokenError catch (error) {
+              authStore.setLogout();
+              return handler.reject(DioException(
+                  error: error.toString(), requestOptions: e.requestOptions));
+            }
+          }
+        }
+        return handler.next(e);
       },
     ));
   }
