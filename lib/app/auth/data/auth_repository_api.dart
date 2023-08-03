@@ -64,4 +64,22 @@ class AuthRepositoryAPI implements AuthRepository {
       throw AlteraSenhaError(e.toString());
     }
   }
+
+  @override
+  Future<AuthUser> atualizaToken(AuthUser authUser) async {
+    final header = {'Authorization': 'Bearer ${authUser.refreshToken}'};
+    try {
+      final output = await httpService.post('refresh_access', {}, header);
+      if (output.statusCode == 200) {
+        return AuthUser(
+            usuario: authUser.usuario,
+            accessToken: output.data['access_token'],
+            refreshToken: output.data['refresh_token']);
+      } else {
+        throw AtualizaTokenError(output.data['msg'].toString());
+      }
+    } on RequestError catch (e) {
+      throw RequestError(message: e.toString());
+    }
+  }
 }

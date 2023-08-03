@@ -8,4 +8,5 @@ abstract interface class AuthRepository {
   Future<AuthUser> getLogin(Login login);
   Future<UserAccess> getAcessos(String user, String accessToken);
   Future<void> alterarSenha(AlteraSenha data);
+  Future<AuthUser> atualizaToken(AuthUser authUser);
 }

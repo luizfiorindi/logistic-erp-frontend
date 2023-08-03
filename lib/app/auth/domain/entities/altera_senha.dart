@@ -1,6 +1,6 @@
-import 'package:autlog_erp_front/app/auth/domain/value_objects/id_usuario.dart';
-import 'package:autlog_erp_front/app/auth/domain/value_objects/nova_senha.dart';
-import 'package:autlog_erp_front/app/auth/domain/value_objects/senha.dart';
+import 'package:autlog_erp_front/app/value_objects/id_usuario.dart';
+import 'package:autlog_erp_front/app/value_objects/nova_senha.dart';
+import 'package:autlog_erp_front/app/value_objects/senha.dart';
 
 class AlteraSenha {
   AlteraSenha({
