@@ -1,4 +1,4 @@
-import 'package:autlog_erp_front/app/auth/domain/value_objects/value_object.dart';
+import 'package:autlog_erp_front/app/value_objects/value_object.dart';
 
 class Senha implements ValueObject {
   Senha(this._value);

@@ -1,0 +1,12 @@
+import 'package:autlog_erp_front/app/ti/data/usuario_repository.dart';
+import 'package:autlog_erp_front/app/ti/data/usuario_repository_api.dart';
+import 'package:autlog_erp_front/app/ti/domain/stores/usuario_store.dart';
+import 'package:flutter_modular/flutter_modular.dart';
+
+class UsuarioModule extends Module {
+  @override
+  void binds(i) {
+    i.add<UsuarioRepository>(UsuarioRepositoryApi.new);
+    i.addLazySingleton(UsuarioStore.new);
+  }
+}
