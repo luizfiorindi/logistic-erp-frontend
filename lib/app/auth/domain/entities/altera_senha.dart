@@ -44,7 +44,7 @@ class AlteraSenha {
 
   String? validaRedigiteNovaSenha() {
     if (_novaSenha.toString() != _rdNovaSenha.toString()) {
-      return 'Redigite Nova Senha deve ser igual à Nova Senha';
+      return 'Redigite Nova Senha e Nova Senha devem\nser iguais';
     } else {
       return null;
     }

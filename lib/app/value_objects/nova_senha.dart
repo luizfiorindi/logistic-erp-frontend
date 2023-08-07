@@ -11,10 +11,12 @@ class NovaSenha implements ValueObject {
       return 'Nova Senha obrigatória';
     }
 
-    final senhaValida = RegExp(r'^[\w@!?$+.\-]{8,}$').hasMatch(_value);
+    final senhaValida = RegExp(
+            r'^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[@!?$+._\-])[a-zA-Z0-9@!?$+._\-]{8,}$')
+        .hasMatch(_value);
 
     if (!senhaValida) {
-      return 'Nova senha inválida';
+      return 'Senha tem que ter no mínimo 8 caracteres\ncom 1 letra maiúscula, 1 letra minúscula,\n1 número e 1 caractere especial.\nCaracteres especiais permitidos: @ _ . ! - ? # \$ +';
     } else {
       return null;
     }
