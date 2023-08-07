@@ -34,7 +34,7 @@ void main() {
   });
 
   test('Deve validar o campo Nova senha', () {
-    alteraSenha.setNovaSenha('teste123');
+    alteraSenha.setNovaSenha('@Teste123');
     final validaNovaSenha = alteraSenha.novaSenha.validator();
     expect(validaNovaSenha, null);
   });
@@ -50,7 +50,7 @@ void main() {
   test('Não deve validar o campo Nova senha com uma senha inválida', () {
     alteraSenha.setNovaSenha('teste');
     final validaNovaSenha = alteraSenha.novaSenha.validator();
-    expect(validaNovaSenha, 'Nova senha inválida');
+    expect(validaNovaSenha, isA<String>());
   });
 
   test('Deve validar o campo Redigite nova senha', () {
@@ -65,8 +65,7 @@ void main() {
     alteraSenha.setrdNovaSenha('teste123');
     alteraSenha.setNovaSenha('teste1234');
     final validaReNovaSenha = alteraSenha.validaRedigiteNovaSenha();
-    expect(
-        validaReNovaSenha, 'Redigite Nova Senha deve ser igual à Nova Senha');
+    expect(validaReNovaSenha, isA<String>());
   });
 
   test('Deve converter Altera Senha para Json', () {

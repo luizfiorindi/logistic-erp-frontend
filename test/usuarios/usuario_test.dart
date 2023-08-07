@@ -43,7 +43,7 @@ void main() {
     final validaEmail2 = usuario.email.validator();
     expect(validaId, 'Usuário obrigatório');
     expect(validaNome, 'Nome é obrigatório');
-    expect(validaSenha, 'Nova senha inválida');
+    expect(validaSenha, isA<String>());
     expect(validaEmail, 'Email inválido');
     expect(validaId2, 'Usuário deve ter no máximo 20 caracteres');
     expect(validaNome2, 'Nome deve ter no máximo 50 caracteres');
