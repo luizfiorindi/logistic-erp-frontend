@@ -139,6 +139,31 @@ void main() {
       expect: () => [isA<UsuarioError>()],
     );
 
+    blocTest(
+      'Deve enviar o evento de consultar varios e retornar estado de sucesso',
+      setUp: () {
+        when(() => mockRepository.consultarVarios()).thenAnswer((_) async {
+          return [Usuario.empty(), Usuario.empty()];
+        });
+      },
+      build: () => usuarioStore,
+      act: (bloc) => bloc.add(UsuarioConsultarVarios()),
+      skip: 1,
+      expect: () => [isA<UsuarioConsultarVariosSuccess>()],
+    );
+
+    blocTest(
+      'Deve enviar o evento de consultar varios e retornar estado de erro',
+      setUp: () {
+        when(() => mockRepository.consultarVarios())
+            .thenThrow(UsuarioConsultarError(''));
+      },
+      build: () => usuarioStore,
+      act: (bloc) => bloc.add(UsuarioConsultarVarios()),
+      skip: 1,
+      expect: () => [isA<UsuarioError>()],
+    );
+
     tearDown(() => usuarioStore.close());
   });
 }

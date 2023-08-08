@@ -57,5 +57,15 @@ class UsuarioStore extends Bloc<UsuarioEvents, UsuarioStates> {
         emit(UsuarioError(e.toString()));
       }
     });
+
+    on<UsuarioConsultarVarios>((event, emit) async {
+      emit(UsuarioLoading());
+      try {
+        final usuarios = await repository.consultarVarios();
+        emit(UsuarioConsultarVariosSuccess(usuarios));
+      } on UsuarioConsultarError catch (e) {
+        emit(UsuarioError(e.toString()));
+      }
+    });
   }
 }

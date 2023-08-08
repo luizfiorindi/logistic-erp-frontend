@@ -28,4 +28,4 @@ final class UsusarioConsultar extends UsuarioEvents {
   final String idUsuario;
 }
 
-final class UsuarioConsultarTodos extends UsuarioEvents {}
+final class UsuarioConsultarVarios extends UsuarioEvents {}

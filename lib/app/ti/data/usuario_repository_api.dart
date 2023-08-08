@@ -78,4 +78,23 @@ class UsuarioRepositoryApi implements UsuarioRepository {
       throw UsuarioSalvarError(e.toString());
     }
   }
+
+  @override
+  Future<List<Usuario>> consultarVarios() async {
+    try {
+      final output = await httpService.post(
+          'usuarios/consultar_varios', jsonEncode({}), null);
+      if (output.statusCode == 200) {
+        final List<Usuario> usuarios = [];
+        for (var user in output.data['usuarios']) {
+          usuarios.add(Usuario.fromJson(user));
+        }
+        return usuarios;
+      } else {
+        throw UsuarioConsultarError(output.data['msg'].toString());
+      }
+    } on RequestError catch (e) {
+      throw UsuarioConsultarError(e.toString());
+    }
+  }
 }

@@ -20,3 +20,8 @@ final class UsuarioConsultarSuccess extends UsuarioStates {
   UsuarioConsultarSuccess(this.usuario);
   final Usuario usuario;
 }
+
+final class UsuarioConsultarVariosSuccess extends UsuarioStates {
+  UsuarioConsultarVariosSuccess(this.usuarios);
+  final List<Usuario> usuarios;
+}

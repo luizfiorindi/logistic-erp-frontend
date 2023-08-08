@@ -10,4 +10,6 @@ abstract interface class UsuarioRepository {
   Future<void> alterar(Usuario usuario);
 
   Future<void> alterarSenha(String idUsuario, String novaSenha);
+
+  Future<List<Usuario>> consultarVarios();
 }
