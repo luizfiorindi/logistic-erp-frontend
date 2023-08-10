@@ -62,6 +62,29 @@ class UsuarioStore extends Bloc<UsuarioEvents, UsuarioStates> {
       emit(UsuarioLoading());
       try {
         final usuarios = await repository.consultarVarios();
+        if (!event.inativos) {
+          usuarios.removeWhere((element) => element.ativo == false);
+        }
+        if (!event.ativos) {
+          usuarios.removeWhere((element) => element.ativo);
+        }
+        if (event.text != null) {
+          usuarios.removeWhere((element) {
+            bool matchNome = element.nome
+                .toString()
+                .toLowerCase()
+                .contains(event.text!.toLowerCase());
+            bool mathId = element.id
+                .toString()
+                .toLowerCase()
+                .contains(event.text!.toLowerCase());
+            if (!matchNome && !mathId) {
+              return true;
+            } else {
+              return false;
+            }
+          });
+        }
         emit(UsuarioConsultarVariosSuccess(usuarios));
       } on UsuarioConsultarError catch (e) {
         emit(UsuarioError(e.toString()));

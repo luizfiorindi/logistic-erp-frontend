@@ -44,7 +44,7 @@ class UsuarioRepositoryApi implements UsuarioRepository {
     try {
       final output = await httpService.post('usuarios/consultar', data, null);
       if (output.statusCode == 200) {
-        return Usuario.fromJson(output.data);
+        return Usuario.fromJson(output.data['usuario']);
       } else {
         throw UsuarioConsultarError(output.data['msg'].toString());
       }

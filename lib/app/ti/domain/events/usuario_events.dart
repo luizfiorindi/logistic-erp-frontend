@@ -18,7 +18,11 @@ final class UsuarioExcluir extends UsuarioEvents {
 }
 
 final class UsuarioAlterarSenha extends UsuarioEvents {
-  UsuarioAlterarSenha({required this.idUsuario, required this.novaSenha});
+  UsuarioAlterarSenha({
+    required this.idUsuario,
+    required this.novaSenha,
+  });
+
   final String idUsuario;
   final String novaSenha;
 }
@@ -28,4 +32,14 @@ final class UsusarioConsultar extends UsuarioEvents {
   final String idUsuario;
 }
 
-final class UsuarioConsultarVarios extends UsuarioEvents {}
+final class UsuarioConsultarVarios extends UsuarioEvents {
+  UsuarioConsultarVarios({
+    required this.ativos,
+    required this.inativos,
+    this.text,
+  });
+
+  final bool inativos;
+  final bool ativos;
+  final String? text;
+}

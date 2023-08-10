@@ -40,17 +40,16 @@ class Usuario {
       );
 
   factory Usuario.fromJson(dynamic data) => Usuario(
-        id: data['usuario']['id'],
-        nome: data['usuario']['nome'],
-        email: data['usuario']['email'],
+        id: data['id'],
+        nome: data['nome'],
+        email: data['email'] ?? '',
         senha: '',
-        alteraSenha: data['usuario']['altera_senha'],
-        separador: data['usuario']['separador'],
-        conferente: data['usuario']['conferente'],
-        ativo: data['usuario']['ativo'],
-        dataAlteraSenha:
-            DateTime.tryParse(data['usuario']['data_altera_senha']),
-        pontoPadrao: data['usuario']['ponto_padrao'],
+        alteraSenha: data['altera_senha'],
+        separador: data['separador'],
+        conferente: data['conferente'],
+        ativo: data['ativo'],
+        dataAlteraSenha: DateTime.tryParse(data['data_altera_senha']),
+        pontoPadrao: data['ponto_padrao'],
       );
 
   IdUsuario _id;

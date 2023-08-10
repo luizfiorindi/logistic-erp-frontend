@@ -147,7 +147,8 @@ void main() {
         });
       },
       build: () => usuarioStore,
-      act: (bloc) => bloc.add(UsuarioConsultarVarios()),
+      act: (bloc) =>
+          bloc.add(UsuarioConsultarVarios(ativos: true, inativos: false)),
       skip: 1,
       expect: () => [isA<UsuarioConsultarVariosSuccess>()],
     );
@@ -159,7 +160,8 @@ void main() {
             .thenThrow(UsuarioConsultarError(''));
       },
       build: () => usuarioStore,
-      act: (bloc) => bloc.add(UsuarioConsultarVarios()),
+      act: (bloc) =>
+          bloc.add(UsuarioConsultarVarios(ativos: true, inativos: false)),
       skip: 1,
       expect: () => [isA<UsuarioError>()],
     );
