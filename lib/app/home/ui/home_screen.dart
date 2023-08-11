@@ -15,7 +15,8 @@ class HomeScreen extends StatelessWidget {
         appBar: AppBar(
           title: const CustomAppBarTitle(title: 'Home'),
         ),
-        drawer: CustomDrawer(
-            user: authStore.user != null ? authStore.user!.usuario : null));
+        drawer: authStore.user != null
+            ? CustomDrawer(user: authStore.user!)
+            : const Drawer());
   }
 }

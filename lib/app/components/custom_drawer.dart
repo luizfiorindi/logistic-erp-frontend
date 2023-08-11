@@ -1,12 +1,15 @@
+import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
+import 'package:autlog_erp_front/app/auth/data/models/user_access.dart';
+import 'package:autlog_erp_front/app/ti/ui/ti_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 import '../auth/domain/routes/auth_routes.dart';
 
 class CustomDrawer extends StatelessWidget {
-  const CustomDrawer({this.user, super.key});
+  const CustomDrawer({required this.user, super.key});
 
-  final String? user;
+  final AuthUser user;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,7 @@ class CustomDrawer extends StatelessWidget {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      user ?? 'Usuário',
+                      user.usuario,
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.onPrimary,
                       ),
@@ -49,50 +52,12 @@ class CustomDrawer extends StatelessWidget {
                   style: TextButton.styleFrom(
                     foregroundColor: Theme.of(context).colorScheme.onPrimary,
                   ),
-                  child: Text(user != null ? 'Sair' : 'Logar'),
+                  child: const Text('Sair'),
                 ),
               ],
             ),
           ),
-          const ExpansionTile(
-            title: Text(
-              'TI',
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            leading: Icon(Icons.computer),
-            children: [
-              ExpansionTile(
-                title: Text('Cadastro de Usuário'),
-                children: [
-                  ListTile(
-                    title: Text('Novo'),
-                    trailing: Icon(Icons.keyboard_arrow_right),
-                  ),
-                ],
-              )
-            ],
-          ),
-          const ExpansionTile(
-            title: Text(
-              'Financeiro',
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            leading: Icon(Icons.monetization_on_outlined),
-            children: [
-              ListTile(
-                title: Text('Contas a Pagar'),
-                trailing: Icon(Icons.keyboard_arrow_right),
-              ),
-              ListTile(
-                title: Text('Contas a Receber'),
-                trailing: Icon(Icons.keyboard_arrow_right),
-              ),
-            ],
-          ),
+          TIMenu(user: user),
         ],
       ),
     );
