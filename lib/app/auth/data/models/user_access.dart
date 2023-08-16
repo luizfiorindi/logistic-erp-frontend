@@ -1,5 +1,3 @@
-import 'dart:js_interop';
-
 class UserAccess {
   UserAccess({
     required this.alteraAgendamento,
