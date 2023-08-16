@@ -25,7 +25,7 @@ class AppModule extends Module {
     r.child('/', child: (_) => const SplashScreen());
     r.module(HomeRoute.main, module: HomeModule(), guards: [AuthGuard()]);
     r.module(AuthRoute.main, module: AuthModule());
-    r.module(TiRoutes.main, module: TIModule());
+    r.module(TiRoutes.main, module: TIModule(), guards: [AuthGuard()]);
     r.wildcard(child: (_) => const NotFoundPageScreen());
   }
 }

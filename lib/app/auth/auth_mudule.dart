@@ -12,7 +12,6 @@ import 'package:flutter_modular/flutter_modular.dart';
 class AuthModule extends Module {
   @override
   void binds(i) {
-    i.add<AuthRepository>(AuthRepositoryAPI.new);
     i.addLazySingleton(LoginStore.new);
     i.addLazySingleton(AlterarSenhaStore.new);
   }
@@ -20,6 +19,7 @@ class AuthModule extends Module {
   @override
   void exportedBinds(i) {
     i.addSingleton(AuthStore.new);
+    i.add<AuthRepository>(AuthRepositoryAPI.new);
   }
 
   @override

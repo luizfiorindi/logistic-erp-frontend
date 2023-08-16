@@ -15,7 +15,8 @@ class DioHttpService implements HttpService {
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
         final authStore = Modular.get<AuthStore>();
-        if (authStore.user != null) {
+        if (authStore.user != null &&
+            options.headers['Authorization'] == null) {
           options.headers['Authorization'] =
               'Bearer ${authStore.user!.accessToken}';
         }
@@ -29,6 +30,9 @@ class DioHttpService implements HttpService {
           if (authUser != null) {
             try {
               final newAuthUser = await authRepository.atualizaToken(authUser);
+              final userAccess = await authRepository.getAcessos(
+                  newAuthUser.usuario, newAuthUser.accessToken);
+              newAuthUser.acessos = userAccess;
               authStore.setLogin(newAuthUser);
               e.requestOptions.headers['Authorization'] =
                   'Bearer ${newAuthUser.accessToken}';
