@@ -1,3 +1,5 @@
+import 'dart:js_interop';
+
 class UserAccess {
   UserAccess({
     required this.alteraAgendamento,
@@ -63,7 +65,7 @@ class UserAccess {
     required this.ti,
     required this.transporte,
     required this.valorClientePlanejamento,
-    required this.codPontoPadrao,
+    this.codPontoPadrao,
   });
 
   factory UserAccess.fromJson(Map<String, dynamic> json) => UserAccess(
@@ -131,7 +133,9 @@ class UserAccess {
         ti: json['cTI_PA'] == '1',
         transporte: json['cTRANSPORTE_PA'] == '1',
         valorClientePlanejamento: json['cVALOR_CLIENTE_PLANEJAMENTO_PA'] == '1',
-        codPontoPadrao: int.parse(json['nCOD_PONTO_PADRAO_US'].toString()),
+        codPontoPadrao: json['nCOD_PONTO_PADRAO_US'] == null
+            ? null
+            : int.tryParse(json['nCOD_PONTO_PADRAO_US']),
       );
 
   bool alteraAgendamento;
@@ -197,5 +201,5 @@ class UserAccess {
   bool ti;
   bool transporte;
   bool valorClientePlanejamento;
-  int codPontoPadrao;
+  int? codPontoPadrao;
 }
