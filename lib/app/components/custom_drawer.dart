@@ -1,5 +1,4 @@
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
-import 'package:autlog_erp_front/app/auth/data/models/user_access.dart';
 import 'package:autlog_erp_front/app/ti/ui/ti_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';

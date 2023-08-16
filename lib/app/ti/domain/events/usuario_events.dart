@@ -27,8 +27,8 @@ final class UsuarioAlterarSenha extends UsuarioEvents {
   final String novaSenha;
 }
 
-final class UsusarioConsultar extends UsuarioEvents {
-  UsusarioConsultar(this.idUsuario);
+final class UsuarioConsultar extends UsuarioEvents {
+  UsuarioConsultar(this.idUsuario);
   final String idUsuario;
 }
 

@@ -1,8 +1,11 @@
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
+import 'package:autlog_erp_front/app/components/custom_checkbox_listtile.dart';
 import 'package:autlog_erp_front/app/components/custom_listtile_user.dart';
 import 'package:autlog_erp_front/app/components/custom_snack_bar.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field.dart';
 import 'package:autlog_erp_front/app/ti/domain/events/usuario_events.dart';
+import 'package:autlog_erp_front/app/ti/domain/routes/ti_routes.dart';
+import 'package:autlog_erp_front/app/ti/domain/routes/usuario_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/states/usuario_states.dart';
 import 'package:autlog_erp_front/app/ti/domain/stores/usuario_store.dart';
 import 'package:flutter/material.dart';
@@ -39,7 +42,8 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
         title: const CustomAppBarTitle(title: 'Usuários'),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () => Modular.to.pushNamed(
+                '${TiRoutes.main}${UsuarioRoutes.main}${UsuarioRoutes.usuarioDetalhes}'),
             icon: const Icon(Icons.add),
             tooltip: 'Novo usuário',
           ),
@@ -61,17 +65,17 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
                     child: Row(
                       children: [
                         Expanded(
-                          child: CheckboxListTile(
+                          child: CustomCheckboxListTile(
                             value: ativos,
                             onChanged: (value) => toogleAtivos(value),
-                            title: const Text('Ativos'),
+                            title: 'Ativos',
                           ),
                         ),
                         Expanded(
-                          child: CheckboxListTile(
+                          child: CustomCheckboxListTile(
                             value: inativos,
                             onChanged: (value) => toogleInativos(value),
-                            title: const Text('Inativos'),
+                            title: 'Inativos',
                           ),
                         ),
                         Expanded(
@@ -119,10 +123,28 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
                                         title: e.id.toString(),
                                         subtitle: e.nome.toString(),
                                         status: e.ativo,
+                                        onTap: () => Modular.to.pushNamed(
+                                            '${TiRoutes.main}${UsuarioRoutes.main}${UsuarioRoutes.usuarioDetalhes}',
+                                            arguments: e),
                                       ),
                                     ))
                                 .toList()),
                       );
+                    }
+                    if (state is UsuarioConsultarSuccess) {
+                      return Expanded(
+                          child: ListView(
+                        children: [
+                          CustomListTileUser(
+                            title: state.usuario.id.toString(),
+                            subtitle: state.usuario.nome.toString(),
+                            status: state.usuario.ativo,
+                            onTap: () => Modular.to.pushNamed(
+                                '${TiRoutes.main}${UsuarioRoutes.main}${UsuarioRoutes.usuarioDetalhes}',
+                                arguments: state.usuario),
+                          )
+                        ],
+                      ));
                     }
                     if (state is UsuarioLoading) {
                       return const Center(

@@ -42,13 +42,13 @@ class UsuarioStore extends Bloc<UsuarioEvents, UsuarioStates> {
       emit(UsuarioLoading());
       try {
         await repository.excluir(event.usuario);
-        emit(UsuarioSuccess('Usuário excluído com sucesso'));
+        emit(UsuarioExcluirSuccess('Usuário excluído com sucesso'));
       } on UsuarioExcluirError catch (e) {
         emit(UsuarioError(e.toString()));
       }
     });
 
-    on<UsusarioConsultar>((event, emit) async {
+    on<UsuarioConsultar>((event, emit) async {
       emit(UsuarioLoading());
       try {
         final usuario = await repository.consultar(event.idUsuario);
@@ -85,7 +85,11 @@ class UsuarioStore extends Bloc<UsuarioEvents, UsuarioStates> {
             }
           });
         }
-        emit(UsuarioConsultarVariosSuccess(usuarios));
+        if (usuarios.isEmpty) {
+          emit(UsuarioError('Dados não encontrados'));
+        } else {
+          emit(UsuarioConsultarVariosSuccess(usuarios));
+        }
       } on UsuarioConsultarError catch (e) {
         emit(UsuarioError(e.toString()));
       }

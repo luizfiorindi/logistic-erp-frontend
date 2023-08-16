@@ -1,3 +1,5 @@
+import 'dart:js_interop';
+
 import 'package:autlog_erp_front/app/value_objects/email.dart';
 import 'package:autlog_erp_front/app/value_objects/id_usuario.dart';
 import 'package:autlog_erp_front/app/value_objects/nome.dart';
@@ -64,7 +66,8 @@ class Usuario {
   DateTime? _dataAlteraSenha;
 
   IdUsuario get id => _id;
-  void setID(String? value) => _id = IdUsuario(value ?? '');
+  void setID(String? value) =>
+      _id = IdUsuario(value == null ? '' : value.toUpperCase());
 
   Nome get nome => _nome;
   void setNome(String? value) => _nome = Nome(value ?? '');
@@ -90,7 +93,9 @@ class Usuario {
   bool get ativo => _ativo;
   void setativo(bool value) => _ativo = value;
 
-  DateTime? get dataAlteraSenha => _dataAlteraSenha;
+  String? get dataAlteraSenha => _dataAlteraSenha.isNull
+      ? null
+      : '${_dataAlteraSenha!.day}-${_dataAlteraSenha!.month}-${_dataAlteraSenha!.year} ${_dataAlteraSenha!.hour}:${_dataAlteraSenha!.minute}:${_dataAlteraSenha!.second}';
 
   String? validarSenha() {
     if (_senha.toString().isNotEmpty) {

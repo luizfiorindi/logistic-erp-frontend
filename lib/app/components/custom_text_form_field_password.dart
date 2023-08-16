@@ -9,7 +9,7 @@ class CustomTextFormFieldPassword extends StatefulWidget {
     this.validator,
     this.onChanged,
     this.errorText,
-    this.isDense,
+    this.isDense = true,
   });
 
   final TextEditingController? controller;

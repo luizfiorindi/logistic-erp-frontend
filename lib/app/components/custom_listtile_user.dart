@@ -26,7 +26,7 @@ class CustomListTileUser extends StatelessWidget {
         side: BorderSide(width: 0.2),
         borderRadius: BorderRadius.all(Radius.circular(2)),
       ),
-      onTap: () => onTap,
+      onTap: onTap,
     );
   }
 }

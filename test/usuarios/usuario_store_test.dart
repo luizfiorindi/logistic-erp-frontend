@@ -122,7 +122,7 @@ void main() {
             .thenAnswer((_) async => Usuario.empty());
       },
       build: () => usuarioStore,
-      act: (bloc) => bloc.add(UsusarioConsultar('user.test')),
+      act: (bloc) => bloc.add(UsuarioConsultar('user.test')),
       skip: 1,
       expect: () => [isA<UsuarioConsultarSuccess>()],
     );
@@ -134,7 +134,7 @@ void main() {
             .thenThrow(UsuarioConsultarError(''));
       },
       build: () => usuarioStore,
-      act: (bloc) => bloc.add(UsusarioConsultar('user.test')),
+      act: (bloc) => bloc.add(UsuarioConsultar('user.test')),
       skip: 1,
       expect: () => [isA<UsuarioError>()],
     );

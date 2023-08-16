@@ -25,3 +25,8 @@ final class UsuarioConsultarVariosSuccess extends UsuarioStates {
   UsuarioConsultarVariosSuccess(this.usuarios);
   final List<Usuario> usuarios;
 }
+
+final class UsuarioExcluirSuccess extends UsuarioStates {
+  UsuarioExcluirSuccess(this.message);
+  final String message;
+}

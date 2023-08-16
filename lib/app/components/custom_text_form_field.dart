@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({
@@ -11,7 +12,10 @@ class CustomTextFormField extends StatelessWidget {
     this.hintText,
     this.onChanged,
     this.errorText,
-    this.isDense,
+    this.isDense = true,
+    this.initialValue,
+    this.readOnly = false,
+    this.inputFormatters,
   });
 
   final String? Function(String? text)? validator;
@@ -23,6 +27,9 @@ class CustomTextFormField extends StatelessWidget {
   final Function(String? value)? onChanged;
   final String? errorText;
   final bool? isDense;
+  final String? initialValue;
+  final bool readOnly;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +37,9 @@ class CustomTextFormField extends StatelessWidget {
       validator: validator,
       controller: controller,
       onChanged: onChanged,
+      initialValue: initialValue,
+      readOnly: readOnly,
+      inputFormatters: inputFormatters,
       decoration: InputDecoration(
         labelText: labelText,
         border: const OutlineInputBorder(),
