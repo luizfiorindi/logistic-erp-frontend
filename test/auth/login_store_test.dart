@@ -79,7 +79,7 @@ const accessJson = {
   "cTI_PA": "1",
   "cTRANSPORTE_PA": "0",
   "cVALOR_CLIENTE_PLANEJAMENTO_PA": "1",
-  "nCOD_PONTO_PADRAO_US": 2
+  "nCOD_PONTO_PADRAO_US": "2"
 };
 
 void main() {

@@ -1,5 +1,3 @@
-import 'dart:js_interop';
-
 import 'package:autlog_erp_front/app/value_objects/email.dart';
 import 'package:autlog_erp_front/app/value_objects/id_usuario.dart';
 import 'package:autlog_erp_front/app/value_objects/nome.dart';
@@ -93,7 +91,7 @@ class Usuario {
   bool get ativo => _ativo;
   void setativo(bool value) => _ativo = value;
 
-  String? get dataAlteraSenha => _dataAlteraSenha.isNull
+  String? get dataAlteraSenha => _dataAlteraSenha == null
       ? null
       : '${_dataAlteraSenha!.day}-${_dataAlteraSenha!.month}-${_dataAlteraSenha!.year} ${_dataAlteraSenha!.hour}:${_dataAlteraSenha!.minute}:${_dataAlteraSenha!.second}';
 

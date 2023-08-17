@@ -1,5 +1,3 @@
-import 'dart:js_interop';
-
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
 import 'package:autlog_erp_front/app/components/custom_checkbox_listtile.dart';
 import 'package:autlog_erp_front/app/components/custom_snack_bar.dart';
@@ -11,6 +9,7 @@ import 'package:autlog_erp_front/app/ti/domain/events/usuario_events.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/ti_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/usuario_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/states/usuario_states.dart';
+import 'package:autlog_erp_front/app/ti/domain/stores/usuario_detalhes_store.dart';
 import 'package:autlog_erp_front/app/ti/domain/stores/usuario_store.dart';
 import 'package:autlog_erp_front/app/ti/ui/shimmer_usuario_detalhes.dart';
 import 'package:flutter/material.dart';
@@ -29,19 +28,20 @@ class UsuarioDetalhesScreen extends StatefulWidget {
 
 class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
   final usuarioStore = Modular.get<UsuarioStore>();
+  final usuarioDetalhesStore = Modular.get<UsuarioDetalhesStore>();
   final _formKey = GlobalKey<FormState>();
   bool novoUsuario = true;
   late Usuario usuario;
 
   @override
   void initState() {
+    super.initState();
     if (widget.usuario == null) {
       usuario = Usuario.empty();
     } else {
       novoUsuario = false;
       usuario = widget.usuario!;
     }
-    super.initState();
   }
 
   Future<void> _excluirUsuario() async {
@@ -59,7 +59,7 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
               TextButton(
                   onPressed: () {
                     Modular.to.pop();
-                    usuarioStore.add(UsuarioExcluir(usuario));
+                    usuarioDetalhesStore.add(UsuarioExcluir(usuario));
                   },
                   child: const Text('Confirmar')),
             ],
@@ -85,30 +85,29 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
         alignment: Alignment.topCenter,
         child: SizedBox(
           width: 400,
-          child: BlocListener<UsuarioStore, UsuarioStates>(
-            bloc: usuarioStore,
+          child: BlocListener<UsuarioDetalhesStore, UsuarioStates>(
+            bloc: usuarioDetalhesStore,
             listener: (context, state) {
               if (state is UsuarioSuccess) {
                 novoUsuario = false;
                 usuarioStore.add(UsuarioConsultar(usuario.id.toString()));
-                Future.delayed(const Duration(seconds: 2)).then((value) =>
-                    ScaffoldMessenger.of(context).showSnackBar(
-                        customSnackBarSuccess(context, state.message)));
+                ScaffoldMessenger.of(context).showSnackBar(
+                    customSnackBarSuccess(context, state.message));
               }
               if (state is UsuarioError) {
                 ScaffoldMessenger.of(context)
                     .showSnackBar(customSnackBarError(context, state.message));
               }
               if (state is UsuarioExcluirSuccess) {
+                usuarioStore
+                    .add(UsuarioConsultarVarios(ativos: true, inativos: false));
                 ScaffoldMessenger.of(context).showSnackBar(
                     customSnackBarSuccess(context, state.message));
                 Modular.to.pop();
-                usuarioStore
-                    .add(UsuarioConsultarVarios(ativos: true, inativos: false));
               }
             },
-            child: BlocBuilder<UsuarioStore, UsuarioStates>(
-              bloc: usuarioStore,
+            child: BlocBuilder<UsuarioDetalhesStore, UsuarioStates>(
+              bloc: usuarioDetalhesStore,
               builder: (_, state) {
                 if (state is UsuarioLoading) {
                   return Shimmer.fromColors(
@@ -191,7 +190,7 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
                                       : () {
                                           if (usuario.senha.validator() ==
                                               null) {
-                                            usuarioStore.add(
+                                            usuarioDetalhesStore.add(
                                                 UsuarioAlterarSenha(
                                                     idUsuario:
                                                         usuario.id.toString(),
@@ -246,7 +245,7 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
                           onChanged: (value) {},
                         ),
                         const SizedBox(height: 12),
-                        usuario.dataAlteraSenha.isNull
+                        usuario.dataAlteraSenha == null
                             ? const Text('')
                             : Text(
                                 'Data altera senha: ${usuario.dataAlteraSenha}'),
@@ -258,9 +257,11 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
                                 if (novoUsuario) {
-                                  usuarioStore.add(UsuarioSalvar(usuario));
+                                  usuarioDetalhesStore
+                                      .add(UsuarioSalvar(usuario));
                                 } else {
-                                  usuarioStore.add(UsuarioAlterar(usuario));
+                                  usuarioDetalhesStore
+                                      .add(UsuarioAlterar(usuario));
                                 }
                               }
                             },

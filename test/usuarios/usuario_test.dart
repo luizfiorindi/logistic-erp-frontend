@@ -52,7 +52,7 @@ void main() {
 
   test('Deve criar um novo usuário e exportar para json', () {
     final usuarioJson = usuario.toJson();
-    expect(usuarioJson['id'], 'usuario.teste');
+    expect(usuarioJson['id'], 'USUARIO.TESTE');
     expect(usuarioJson['nome'], 'Usuario Teste');
     expect(usuarioJson['email'], 'teste@email.com');
     expect(usuarioJson['senha'], '@Teste123');
@@ -65,17 +65,15 @@ void main() {
 
   test('Deve criar um novo usuário de um json', () {
     const usuarioJson = {
-      'usuario': {
-        'id': 'usuario.teste',
-        'nome': 'Usuario Teste',
-        'email': 'teste@email.com',
-        'altera_senha': false,
-        'separador': false,
-        'conferente': false,
-        'ativo': true,
-        'data_altera_senha': '2023-07-31T09:38:32.863000',
-        'ponto_padrao': 2,
-      }
+      'id': 'usuario.teste',
+      'nome': 'Usuario Teste',
+      'email': 'teste@email.com',
+      'altera_senha': false,
+      'separador': false,
+      'conferente': false,
+      'ativo': true,
+      'data_altera_senha': '2023-07-31T09:38:32.863000',
+      'ponto_padrao': 2,
     };
     final novoUsuario = Usuario.fromJson(usuarioJson);
     expect(novoUsuario.id.toString(), 'usuario.teste');
@@ -85,7 +83,7 @@ void main() {
     expect(novoUsuario.separador, false);
     expect(novoUsuario.conferente, false);
     expect(novoUsuario.ativo, true);
-    expect(novoUsuario.dataAlteraSenha.toString(), '2023-07-31 09:38:32.863');
+    expect(novoUsuario.dataAlteraSenha.toString(), '31-7-2023 9:38:32');
     expect(novoUsuario.pontoPadrao, 2);
   });
 }
