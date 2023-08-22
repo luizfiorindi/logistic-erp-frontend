@@ -1,5 +1,6 @@
 import 'package:autlog_erp_front/app/auth/data/auth_repository.dart';
 import 'package:autlog_erp_front/app/auth/data/auth_repository_api.dart';
+import 'package:autlog_erp_front/app/auth/domain/reducers/auth_reducer.dart';
 import 'package:autlog_erp_front/app/auth/domain/routes/auth_routes.dart';
 import 'package:autlog_erp_front/app/auth/domain/stores/alterar_senha_store.dart';
 import 'package:autlog_erp_front/app/auth/domain/stores/auth_store.dart';
@@ -20,6 +21,7 @@ class AuthModule extends Module {
   void exportedBinds(i) {
     i.addSingleton(AuthStore.new);
     i.add<AuthRepository>(AuthRepositoryAPI.new);
+    i.addSingleton(AuthReducer.new);
   }
 
   @override
