@@ -1,19 +1,17 @@
+import 'package:asp/asp.dart';
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
 import 'package:autlog_erp_front/app/components/custom_checkbox_listtile.dart';
 import 'package:autlog_erp_front/app/components/custom_snack_bar.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field_password.dart';
 import 'package:autlog_erp_front/app/components/upper_case_input_formatter.dart';
+import 'package:autlog_erp_front/app/ti/domain/atoms/usuario_atoms.dart';
 import 'package:autlog_erp_front/app/ti/domain/entities/usuario.dart';
-import 'package:autlog_erp_front/app/ti/domain/events/usuario_events.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/ti_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/usuario_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/states/usuario_states.dart';
-import 'package:autlog_erp_front/app/ti/domain/stores/usuario_detalhes_store.dart';
-import 'package:autlog_erp_front/app/ti/domain/stores/usuario_store.dart';
 import 'package:autlog_erp_front/app/ti/ui/shimmer_usuario_detalhes.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -27,8 +25,6 @@ class UsuarioDetalhesScreen extends StatefulWidget {
 }
 
 class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
-  final usuarioStore = Modular.get<UsuarioStore>();
-  final usuarioDetalhesStore = Modular.get<UsuarioDetalhesStore>();
   final _formKey = GlobalKey<FormState>();
   bool novoUsuario = true;
   late Usuario usuario;
@@ -59,7 +55,7 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
               TextButton(
                   onPressed: () {
                     Modular.to.pop();
-                    usuarioDetalhesStore.add(UsuarioExcluir(usuario));
+                    usuarioExcluir.setValue(usuario);
                   },
                   child: const Text('Confirmar')),
             ],
@@ -85,30 +81,34 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
         alignment: Alignment.topCenter,
         child: SizedBox(
           width: 400,
-          child: BlocListener<UsuarioDetalhesStore, UsuarioStates>(
-            bloc: usuarioDetalhesStore,
-            listener: (context, state) {
-              if (state is UsuarioSuccess) {
-                novoUsuario = false;
-                usuarioStore.add(UsuarioConsultar(usuario.id.toString()));
-                ScaffoldMessenger.of(context).showSnackBar(
-                    customSnackBarSuccess(context, state.message));
-              }
-              if (state is UsuarioError) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(customSnackBarError(context, state.message));
-              }
-              if (state is UsuarioExcluirSuccess) {
-                usuarioStore
-                    .add(UsuarioConsultarVarios(ativos: true, inativos: false));
-                ScaffoldMessenger.of(context).showSnackBar(
-                    customSnackBarSuccess(context, state.message));
-                Modular.to.pop();
-              }
-            },
-            child: BlocBuilder<UsuarioDetalhesStore, UsuarioStates>(
-              bloc: usuarioDetalhesStore,
-              builder: (_, state) {
+          child: RxCallback(
+            effects: [
+              rxObserver(
+                () => usuarioDetalhesState.value,
+                effect: (value) {
+                  if (value is UsuarioSuccess) {
+                    novoUsuario = false;
+                    usuarioConsultar.setValue(usuario.id.toString());
+                    ScaffoldMessenger.of(context).showSnackBar(
+                        customSnackBarSuccess(context, value.message));
+                  }
+                  if (value is UsuarioError) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                        customSnackBarError(context, value.message));
+                  }
+                  if (value is UsuarioExcluirSuccess) {
+                    usuarioConsultarVarios
+                        .setValue((ativos: true, inativos: false, text: null));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                        customSnackBarSuccess(context, value.message));
+                    Modular.to.pop();
+                  }
+                },
+              ),
+            ],
+            child: RxBuilder(
+              builder: (_) {
+                final state = usuarioDetalhesState.value;
                 if (state is UsuarioLoading) {
                   return Shimmer.fromColors(
                     baseColor: Colors.grey,
@@ -190,12 +190,14 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
                                       : () {
                                           if (usuario.senha.validator() ==
                                               null) {
-                                            usuarioDetalhesStore.add(
-                                                UsuarioAlterarSenha(
-                                                    idUsuario:
-                                                        usuario.id.toString(),
-                                                    novaSenha: usuario.senha
-                                                        .toString()));
+                                            usuarioAlterarSenha.setValue(
+                                              (
+                                                idUsuario:
+                                                    usuario.id.toString(),
+                                                novaSenha:
+                                                    usuario.senha.toString()
+                                              ),
+                                            );
                                           } else {
                                             ScaffoldMessenger.of(context)
                                                 .showSnackBar(
@@ -257,11 +259,9 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
                                 if (novoUsuario) {
-                                  usuarioDetalhesStore
-                                      .add(UsuarioSalvar(usuario));
+                                  usuarioSalvar.setValue(usuario);
                                 } else {
-                                  usuarioDetalhesStore
-                                      .add(UsuarioAlterar(usuario));
+                                  usuarioAlterar.setValue(usuario);
                                 }
                               }
                             },

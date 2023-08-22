@@ -1,15 +1,14 @@
+import 'package:asp/asp.dart';
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
 import 'package:autlog_erp_front/app/components/custom_checkbox_listtile.dart';
 import 'package:autlog_erp_front/app/components/custom_listtile_user.dart';
 import 'package:autlog_erp_front/app/components/custom_snack_bar.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field.dart';
-import 'package:autlog_erp_front/app/ti/domain/events/usuario_events.dart';
+import 'package:autlog_erp_front/app/ti/domain/atoms/usuario_atoms.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/ti_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/usuario_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/states/usuario_states.dart';
-import 'package:autlog_erp_front/app/ti/domain/stores/usuario_store.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 class UsuariosScreen extends StatefulWidget {
@@ -20,23 +19,10 @@ class UsuariosScreen extends StatefulWidget {
 }
 
 class _UsuariosScreenState extends State<UsuariosScreen> {
-  final usuarioStore = Modular.get<UsuarioStore>();
-  bool ativos = true;
-  bool inativos = false;
-  String? text;
-
-  void toogleAtivos(bool? value) => setState(() {
-        ativos = value ?? false;
-      });
-
-  void toogleInativos(bool? value) => setState(() {
-        inativos = value ?? false;
-      });
-
-  void setText(String? value) => text = value;
-
   @override
   Widget build(BuildContext context) {
+    context.select(
+        () => [usuarioAtivosState, usuarioInativosState, usuarioTextState]);
     return Scaffold(
       appBar: AppBar(
         title: const CustomAppBarTitle(title: 'Usuários'),
@@ -66,33 +52,36 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
                       children: [
                         Expanded(
                           child: CustomCheckboxListTile(
-                            value: ativos,
-                            onChanged: (value) => toogleAtivos(value),
+                            value: usuarioAtivosState.value,
+                            onChanged: (value) =>
+                                usuarioAtivosState.setValue(value ?? true),
                             title: 'Ativos',
                           ),
                         ),
                         Expanded(
                           child: CustomCheckboxListTile(
-                            value: inativos,
-                            onChanged: (value) => toogleInativos(value),
+                            value: usuarioInativosState.value,
+                            onChanged: (value) =>
+                                usuarioInativosState.setValue(value ?? false),
                             title: 'Inativos',
                           ),
                         ),
                         Expanded(
                           child: CustomTextFormField(
+                            key: Key(usuarioKey.value.toString()),
+                            initialValue: usuarioTextState.value,
                             isDense: true,
                             labelText: 'Nome ou ID',
-                            onChanged: (value) => setText(value),
+                            onChanged: (value) =>
+                                usuarioTextState.setValue(value),
                           ),
                         ),
                         IconButton(
-                          onPressed: () => usuarioStore.add(
-                            UsuarioConsultarVarios(
-                              ativos: ativos,
-                              inativos: inativos,
-                              text: text,
-                            ),
-                          ),
+                          onPressed: () => usuarioConsultarVarios.setValue((
+                            ativos: usuarioAtivosState.value,
+                            inativos: usuarioInativosState.value,
+                            text: usuarioTextState.value
+                          )),
                           icon: const Icon(Icons.search),
                         ),
                       ],
@@ -100,18 +89,19 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
                   ),
                 ),
               ),
-              BlocListener<UsuarioStore, UsuarioStates>(
-                bloc: usuarioStore,
-                listener: (context, state) {
-                  if (state is UsuarioError) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      customSnackBarError(context, state.message),
-                    );
-                  }
-                },
-                child: BlocBuilder<UsuarioStore, UsuarioStates>(
-                  bloc: usuarioStore,
-                  builder: (_, state) {
+              RxCallback(
+                effects: [
+                  rxObserver(() => usuarioState.value, effect: (value) {
+                    if (value is UsuarioError) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        customSnackBarError(context, value.message),
+                      );
+                    }
+                  }),
+                ],
+                child: RxBuilder(
+                  builder: (_) {
+                    final state = usuarioState.value;
                     if (state is UsuarioConsultarVariosSuccess) {
                       return Expanded(
                         child: ListView(
