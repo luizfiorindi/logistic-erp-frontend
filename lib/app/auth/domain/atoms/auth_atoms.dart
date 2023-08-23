@@ -8,6 +8,6 @@ final user = Atom<AuthUser?>(null);
 final userState = Atom<AuthState>(LoggedOut());
 
 //Actions
-final setLogin = Atom<AuthUser?>(null);
+final setUser = Atom<AuthUser?>(null);
 
 final setLogout = Atom.action();

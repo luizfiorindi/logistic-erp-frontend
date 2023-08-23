@@ -1,15 +1,15 @@
+import 'package:asp/asp.dart';
+import 'package:autlog_erp_front/app/auth/domain/atoms/auth_atoms.dart';
+import 'package:autlog_erp_front/app/auth/domain/atoms/login_atoms.dart';
 import 'package:autlog_erp_front/app/auth/domain/entities/login.dart';
 import 'package:autlog_erp_front/app/auth/domain/routes/auth_routes.dart';
-import 'package:autlog_erp_front/app/auth/domain/stores/login_store.dart';
 import 'package:autlog_erp_front/app/auth/domain/states/login_state.dart';
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
 import 'package:autlog_erp_front/app/components/custom_snack_bar.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field.dart';
 import 'package:autlog_erp_front/app/home/domain/routes/home_routes.dart';
 import 'package:flutter/material.dart';
-
 import 'package:autlog_erp_front/app/components/custom_text_form_field_password.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -21,7 +21,6 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final loginStore = Modular.get<LoginStore>();
   final login = Login.empty();
 
   @override
@@ -92,38 +91,46 @@ class _LoginScreenState extends State<LoginScreen> {
                       width: 240,
                       height: 40,
                       margin: const EdgeInsets.only(top: 20),
-                      child: BlocListener<LoginStore, LoginState>(
-                          bloc: loginStore,
-                          listener: (context, state) {
-                            if (state is LoginFailure) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                customSnackBarError(context, state.message),
-                              );
-                            }
-                            if (state is LoginSuccess) {
-                              Modular.to.navigate(
-                                  '${HomeRoute.main}${HomeRoute.home}');
-                            }
-                          },
-                          child: BlocBuilder<LoginStore, LoginState>(
-                            bloc: loginStore,
-                            builder: (_, state) => ElevatedButton(
-                              onPressed: state is LoginLoading
-                                  ? null
-                                  : () {
-                                      if (!_formKey.currentState!.validate()) {
-                                        return;
-                                      }
-                                      loginStore.setLogin(login);
-                                    },
-                              child: state is LoginLoading
-                                  ? const SizedBox(
-                                      height: 20,
-                                      width: 20,
-                                      child: CircularProgressIndicator(),
-                                    )
-                                  : const Text('Logar'),
+                      child: RxCallback(
+                          effects: [
+                            rxObserver(
+                              () => loginState.value,
+                              effect: (value) {
+                                if (value is LoginFailure) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    customSnackBarError(context, value.message),
+                                  );
+                                }
+                                if (value is LoginSuccess) {
+                                  setUser.setValue(value.authUser);
+                                  Modular.to.navigate(
+                                      '${HomeRoute.main}${HomeRoute.home}');
+                                }
+                              },
                             ),
+                          ],
+                          child: RxBuilder(
+                            builder: (_) {
+                              final state = loginState.value;
+                              return ElevatedButton(
+                                onPressed: state is LoginLoading
+                                    ? null
+                                    : () {
+                                        if (!_formKey.currentState!
+                                            .validate()) {
+                                          return;
+                                        }
+                                        setLogin.setValue(login);
+                                      },
+                                child: state is LoginLoading
+                                    ? const SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(),
+                                      )
+                                    : const Text('Logar'),
+                              );
+                            },
                           )),
                     ),
                   ],

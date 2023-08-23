@@ -1,6 +1,6 @@
 import 'package:autlog_erp_front/app/auth/data/auth_repository.dart';
+import 'package:autlog_erp_front/app/auth/domain/atoms/auth_atoms.dart';
 import 'package:autlog_erp_front/app/auth/domain/errors/auth_errors.dart';
-import 'package:autlog_erp_front/app/auth/domain/stores/auth_store.dart';
 import 'package:autlog_erp_front/app/services/errors/http_errors.dart';
 import 'package:autlog_erp_front/app/services/http_output.dart';
 import 'package:autlog_erp_front/app/services/http_service.dart';
@@ -14,31 +14,28 @@ class DioHttpService implements HttpService {
     dio.options.receiveTimeout = const Duration(seconds: 5);
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
-        final authStore = Modular.get<AuthStore>();
-        if (authStore.user != null &&
-            options.headers['Authorization'] == null) {
-          options.headers['Authorization'] =
-              'Bearer ${authStore.user!.accessToken}';
+        final authUser = user.value;
+        if (authUser != null && options.headers['Authorization'] == null) {
+          options.headers['Authorization'] = 'Bearer ${authUser.accessToken}';
         }
         return handler.next(options);
       },
       onError: (e, handler) async {
         if (e.response?.statusCode == 401) {
           final authRepository = Modular.get<AuthRepository>();
-          final authStore = Modular.get<AuthStore>();
-          final authUser = authStore.user;
+          final authUser = user.value;
           if (authUser != null) {
             try {
               final newAuthUser = await authRepository.atualizaToken(authUser);
               final userAccess = await authRepository.getAcessos(
                   newAuthUser.usuario, newAuthUser.accessToken);
               newAuthUser.acessos = userAccess;
-              authStore.setLogin(newAuthUser);
+              setUser.setValue(newAuthUser);
               e.requestOptions.headers['Authorization'] =
                   'Bearer ${newAuthUser.accessToken}';
               handler.resolve(await dio.fetch(e.requestOptions));
             } on AtualizaTokenError catch (error) {
-              authStore.setLogout();
+              setLogout();
               return handler.reject(DioException(
                   error: error.toString(), requestOptions: e.requestOptions));
             }

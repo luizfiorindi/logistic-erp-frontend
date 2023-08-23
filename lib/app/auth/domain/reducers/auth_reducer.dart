@@ -4,12 +4,12 @@ import 'package:autlog_erp_front/app/auth/domain/states/auth_state.dart';
 
 class AuthReducer extends Reducer {
   AuthReducer() {
-    on(() => [setLogin], _setLogin);
+    on(() => [setUser], _setLogin);
     on(() => [setLogout], _setLogout);
   }
 
   _setLogin() {
-    final authUser = setLogin.value;
+    final authUser = setUser.value;
     if (authUser != null) {
       user.value = authUser;
       userState.value = LoggedIn();

@@ -9,7 +9,7 @@ void main() {
   test('Deve fazer o login e retornar estado de LoggedIn', () {
     final state = userState;
     expect(state.buffer(2), completion([isA<LoggedIn>()]));
-    setLogin.setValue(
+    setUser.setValue(
         AuthUser(usuario: 'teste', accessToken: '123', refreshToken: '321'));
   });
 
@@ -20,7 +20,7 @@ void main() {
         completion(
           [isA<AuthUser>()],
         ));
-    setLogin.setValue(
+    setUser.setValue(
         AuthUser(usuario: 'teste', accessToken: '123', refreshToken: '321'));
   });
 
@@ -30,7 +30,7 @@ void main() {
       state.buffer(2),
       completion([isA<LoggedOut>()]),
     );
-    setLogin.setValue(null);
+    setUser.setValue(null);
   });
 
   test('Deve fazer um logout', () {

@@ -1,5 +1,5 @@
+import 'package:autlog_erp_front/app/auth/domain/atoms/auth_atoms.dart';
 import 'package:autlog_erp_front/app/auth/domain/routes/auth_routes.dart';
-import 'package:autlog_erp_front/app/auth/domain/stores/auth_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
@@ -14,8 +14,8 @@ class _LogOutScreenState extends State<LogOutScreen> {
   @override
   void initState() {
     super.initState();
-    final authStore = Modular.get<AuthStore>();
-    authStore.setLogout();
+
+    Future(() => setLogout());
     Future.delayed(const Duration(seconds: 1)).then(
         (value) => Modular.to.navigate('${AuthRoute.main}${AuthRoute.login}'));
   }

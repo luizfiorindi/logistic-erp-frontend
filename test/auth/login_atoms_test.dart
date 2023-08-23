@@ -1,14 +1,11 @@
-import 'package:autlog_erp_front/app/app_module.dart';
-import 'package:autlog_erp_front/app/auth/auth_mudule.dart';
 import 'package:autlog_erp_front/app/auth/data/auth_repository.dart';
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
 import 'package:autlog_erp_front/app/auth/data/models/user_access.dart';
+import 'package:autlog_erp_front/app/auth/domain/atoms/login_atoms.dart';
 import 'package:autlog_erp_front/app/auth/domain/entities/login.dart';
 import 'package:autlog_erp_front/app/auth/domain/errors/auth_errors.dart';
+import 'package:autlog_erp_front/app/auth/domain/reducers/login_reducer.dart';
 import 'package:autlog_erp_front/app/auth/domain/states/login_state.dart';
-import 'package:autlog_erp_front/app/auth/domain/stores/auth_store.dart';
-import 'package:autlog_erp_front/app/auth/domain/stores/login_store.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -81,56 +78,51 @@ const accessJson = {
   "cVALOR_CLIENTE_PLANEJAMENTO_PA": "1",
   "nCOD_PONTO_PADRAO_US": "2"
 };
-
 void main() {
   final authRepositoryMock = MockRepository();
+  LoginReducer(authRepositoryMock);
+  final login = Login.empty();
 
-  final loginValid = Login(
-      idUsuario: 'user.teste',
-      senha: '1234',
-      id: -1,
-      accessToken: '',
-      refreshToken: '');
+  group('Login Atoms successo', () {
+    setUp(() {
+      when(
+        () => authRepositoryMock.getLogin(login),
+      ).thenAnswer((_) async => AuthUser(
+            usuario: 'user.teste',
+            accessToken: 'djfhdgfhdj',
+            refreshToken: 'jdjfuejdb',
+          ));
+      when(
+        () => authRepositoryMock.getAcessos('user.teste', 'djfhdgfhdj'),
+      ).thenAnswer((_) async => UserAccess.fromJson(accessJson));
+    });
 
-  final loginInValid = Login(
-      idUsuario: 'invalid.teste',
-      senha: '0000',
-      id: -1,
-      accessToken: '',
-      refreshToken: '');
-
-  setUpAll(() {
-    Modular.bindModule(AppModule());
-    Modular.bindModule(AuthModule());
-    Modular.replaceInstance<AuthRepository>(authRepositoryMock);
-
-    when(
-      () => authRepositoryMock.getLogin(loginValid),
-    ).thenAnswer((_) async => AuthUser(
-          usuario: 'user.teste',
-          accessToken: 'djfhdgfhdj',
-          refreshToken: 'jdjfuejdb',
-        ));
-    when(
-      () => authRepositoryMock.getLogin(loginInValid),
-    ).thenThrow(LoginError('Usuário e ou senha inválidos'));
-
-    when(
-      () => authRepositoryMock.getAcessos('user.teste', 'djfhdgfhdj'),
-    ).thenAnswer((_) async => UserAccess.fromJson(accessJson));
+    test('Deve fazer o login com usuário válido', () {
+      final state = loginState;
+      expect(
+        state.buffer(2),
+        completion([
+          isA<LoginLoading>(),
+          isA<LoginSuccess>(),
+        ]),
+      );
+      setLogin.setValue(login);
+    });
   });
-
-  test('Deve fazer o login com usuário válido', () async {
-    LoginStore loginAuth = Modular.get<LoginStore>();
-    AuthStore authStore = Modular.get<AuthStore>();
-    await loginAuth.setLogin(loginValid);
-    expect(loginAuth.state, isInstanceOf<LoginSuccess>());
-    expect(authStore.user, isNotNull);
-  });
-
-  test('Não deve fazer um login com usuário inválido', () async {
-    LoginStore loginAuth = Modular.get<LoginStore>();
-    await loginAuth.setLogin(loginInValid);
-    expect(loginAuth.state, isInstanceOf<LoginFailure>());
+  group('Login Atoms erro', () {
+    setUp(() => when(
+          () => authRepositoryMock.getLogin(login),
+        ).thenThrow(LoginError('Usuário e ou senha inválidos')));
+    test('Não deve fazer um login com usuário inválido', () {
+      final state = loginState;
+      expect(
+        state.buffer(2),
+        completion([
+          isA<LoginLoading>(),
+          isA<LoginFailure>(),
+        ]),
+      );
+      setLogin.setValue(login);
+    });
   });
 }

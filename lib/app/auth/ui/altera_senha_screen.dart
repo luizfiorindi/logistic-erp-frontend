@@ -1,16 +1,14 @@
+import 'package:asp/asp.dart';
+import 'package:autlog_erp_front/app/auth/domain/atoms/altera_senha_atoms.dart';
 import 'package:autlog_erp_front/app/auth/domain/entities/altera_senha.dart';
 import 'package:autlog_erp_front/app/auth/domain/routes/auth_routes.dart';
 import 'package:autlog_erp_front/app/auth/domain/states/alterar_senha_state.dart';
-import 'package:autlog_erp_front/app/auth/domain/stores/alterar_senha_store.dart';
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
 import 'package:autlog_erp_front/app/components/custom_snack_bar.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field_password.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_modular/flutter_modular.dart';
-
-import '../domain/events/alterar_senha_event.dart';
 
 class AlteraSenhaScreen extends StatefulWidget {
   const AlteraSenhaScreen({super.key});
@@ -21,7 +19,6 @@ class AlteraSenhaScreen extends StatefulWidget {
 
 class _AlteraSenhaScreenState extends State<AlteraSenhaScreen> {
   final alteraSenha = AlteraSenha.empty();
-  final alterarSenhaStore = Modular.get<AlterarSenhaStore>();
   final _formKey = GlobalKey<FormState>();
 
   @override
@@ -30,19 +27,23 @@ class _AlteraSenhaScreenState extends State<AlteraSenhaScreen> {
       appBar: AppBar(
         title: const CustomAppBarTitle(title: 'Alterar Senha'),
       ),
-      body: BlocListener<AlterarSenhaStore, AlterarSenhaState>(
-        bloc: alterarSenhaStore,
-        listener: (context, state) {
-          if (state is AlterarSenhaFailure) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(customSnackBarError(context, state.message));
-          }
-          if (state is AlterarSenhaSuccess) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(customSnackBarSuccess(context, state.message));
-            Modular.to.navigate('${AuthRoute.main}${AuthRoute.login}');
-          }
-        },
+      body: RxCallback(
+        effects: [
+          rxObserver(
+            () => alteraSenhaState.value,
+            effect: (value) {
+              if (value is AlterarSenhaFailure) {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(customSnackBarError(context, value.message));
+              }
+              if (value is AlterarSenhaSuccess) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                    customSnackBarSuccess(context, value.message));
+                Modular.to.navigate('${AuthRoute.main}${AuthRoute.login}');
+              }
+            },
+          )
+        ],
         child: Form(
             key: _formKey,
             autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -81,25 +82,24 @@ class _AlteraSenhaScreenState extends State<AlteraSenhaScreen> {
                       validator: (_) => alteraSenha.validaRedigiteNovaSenha(),
                     ),
                     const SizedBox(height: 12),
-                    BlocBuilder<AlterarSenhaStore, AlterarSenhaState>(
-                      bloc: alterarSenhaStore,
-                      builder: (_, state) => SizedBox(
+                    RxBuilder(builder: (_) {
+                      final state = alteraSenhaState.value;
+                      return SizedBox(
                         height: 43,
                         child: ElevatedButton(
                           onPressed: state is AlterarSenhaLoading
                               ? null
                               : () {
                                   if (_formKey.currentState!.validate()) {
-                                    alterarSenhaStore
-                                        .add(AlterarSenhaSubmit(alteraSenha));
+                                    alteraSenhaSubmit.setValue(alteraSenha);
                                   }
                                 },
                           child: state is AlterarSenhaLoading
                               ? const CircularProgressIndicator()
                               : const Text('Confirmar'),
                         ),
-                      ),
-                    ),
+                      );
+                    }),
                   ],
                 ),
               ),
