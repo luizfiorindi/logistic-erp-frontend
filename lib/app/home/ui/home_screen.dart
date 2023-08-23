@@ -1,22 +1,20 @@
-import 'package:autlog_erp_front/app/auth/domain/stores/auth_store.dart';
+import 'package:asp/asp.dart';
+import 'package:autlog_erp_front/app/auth/domain/atoms/auth_atoms.dart';
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
 import 'package:autlog_erp_front/app/components/custom_drawer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 
 class HomeScreen extends StatelessWidget {
-  HomeScreen({super.key});
-
-  final authStore = Modular.get<AuthStore>();
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final userStore = context.select(() => user.value);
     return Scaffold(
         appBar: AppBar(
           title: const CustomAppBarTitle(title: 'Home'),
         ),
-        drawer: authStore.user != null
-            ? CustomDrawer(user: authStore.user!)
-            : const Drawer());
+        drawer:
+            userStore != null ? CustomDrawer(user: userStore) : const Drawer());
   }
 }
