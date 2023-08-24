@@ -11,10 +11,18 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final userStore = context.select(() => user.value);
     return Scaffold(
-        appBar: AppBar(
-          title: const CustomAppBarTitle(title: 'Home'),
+      appBar: AppBar(
+        title: const CustomAppBarTitle(title: 'Home'),
+      ),
+      drawer:
+          userStore != null ? CustomDrawer(user: userStore) : const Drawer(),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+              image: AssetImage('assets/images/fundo_home.png'),
+              fit: BoxFit.cover),
         ),
-        drawer:
-            userStore != null ? CustomDrawer(user: userStore) : const Drawer());
+      ),
+    );
   }
 }
