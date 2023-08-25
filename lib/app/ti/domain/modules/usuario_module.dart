@@ -10,7 +10,10 @@ class UsuarioModule extends Module {
   @override
   void binds(i) {
     i.add<UsuarioRepository>(UsuarioRepositoryApi.new);
-    i.addSingleton<UsuarioReducer>(UsuarioReducer.new);
+    i.addSingleton<UsuarioReducer>(UsuarioReducer.new,
+        config: BindConfig(
+          onDispose: (value) => value.dispose(),
+        ));
   }
 
   @override

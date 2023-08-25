@@ -118,4 +118,14 @@ class UsuarioReducer extends Reducer {
       usuarioDetalhesState.value = UsuarioError(e.toString());
     }
   }
+
+  @override
+  void dispose() {
+    usuarioState.value = UsuarioInitial();
+    usuarioDetalhesState.value = UsuarioInitial();
+    usuarioAtivosState.value = true;
+    usuarioInativosState.value = false;
+    usuarioTextState.value = null;
+    super.dispose();
+  }
 }
