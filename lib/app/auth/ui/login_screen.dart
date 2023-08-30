@@ -80,7 +80,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: const Text('Alterar Senha'),
                             ),
                             TextButton(
-                              onPressed: () {},
+                              onPressed: () => Modular.to.pushNamed(
+                                  '${AuthRoute.main}${AuthRoute.recuperaSenha}'),
                               child: const Text('Esqueceu a Senha?'),
                             ),
                           ],

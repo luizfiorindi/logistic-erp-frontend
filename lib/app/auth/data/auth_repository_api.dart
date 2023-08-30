@@ -4,6 +4,7 @@ import 'package:autlog_erp_front/app/auth/data/auth_repository.dart';
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
 import 'package:autlog_erp_front/app/auth/data/models/user_access.dart';
 import 'package:autlog_erp_front/app/auth/domain/entities/altera_senha.dart';
+import 'package:autlog_erp_front/app/auth/domain/entities/recupera_senha.dart';
 import 'package:autlog_erp_front/app/auth/domain/errors/auth_errors.dart';
 import 'package:autlog_erp_front/app/services/errors/http_errors.dart';
 import 'package:autlog_erp_front/app/services/http_service.dart';
@@ -80,6 +81,29 @@ class AuthRepositoryAPI implements AuthRepository {
       }
     } on RequestError catch (e) {
       throw RequestError(message: e.toString());
+    }
+  }
+
+  @override
+  Future<String> solicitaTokenSenha(RecuperaSenha rSenha) async {
+    //TODO: alterar para chamada na API
+    if (rSenha.idUsuario.toString() == 'valido') {
+      await Future.delayed(const Duration(seconds: 2));
+      return 'Token enviado';
+    } else {
+      await Future.delayed(const Duration(seconds: 2));
+      throw SolicitaTokenSenhaError('Usuário inválido');
+    }
+  }
+
+  @override
+  Future<void> alteraSenhaToken(RecuperaSenha rSenha) async {
+    //TODO: alterar para chamada na API
+    if (rSenha.idUsuario.toString() == 'valido') {
+      await Future.delayed(const Duration(seconds: 2));
+    } else {
+      await Future.delayed(const Duration(seconds: 2));
+      throw AlteraSenhaTokenError('Senha não alterada');
     }
   }
 }

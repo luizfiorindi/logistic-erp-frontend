@@ -30,3 +30,25 @@ class AtualizaTokenError implements Exception {
     return _message;
   }
 }
+
+class SolicitaTokenSenhaError implements Exception {
+  final String _message;
+
+  SolicitaTokenSenhaError(this._message);
+
+  @override
+  String toString() {
+    return _message;
+  }
+}
+
+class AlteraSenhaTokenError implements Exception {
+  final String _message;
+
+  AlteraSenhaTokenError(this._message);
+
+  @override
+  String toString() {
+    return _message;
+  }
+}
