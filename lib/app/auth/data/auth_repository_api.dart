@@ -8,12 +8,13 @@ import 'package:autlog_erp_front/app/auth/domain/entities/recupera_senha.dart';
 import 'package:autlog_erp_front/app/auth/domain/errors/auth_errors.dart';
 import 'package:autlog_erp_front/app/services/errors/http_errors.dart';
 import 'package:autlog_erp_front/app/services/http_service.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 
 import '../domain/entities/login.dart';
 
 class AuthRepositoryAPI implements AuthRepository {
-  final httpService = Modular.get<HttpService>();
+  final HttpService httpService;
+
+  AuthRepositoryAPI(this.httpService);
 
   @override
   Future<UserAccess> getAcessos(String user, String accessToken) async {
@@ -86,13 +87,16 @@ class AuthRepositoryAPI implements AuthRepository {
 
   @override
   Future<String> solicitaTokenSenha(RecuperaSenha rSenha) async {
-    //TODO: alterar para chamada na API
-    if (rSenha.idUsuario.toString() == 'valido') {
-      await Future.delayed(const Duration(seconds: 2));
-      return 'Token enviado';
-    } else {
-      await Future.delayed(const Duration(seconds: 2));
-      throw SolicitaTokenSenhaError('Usuário inválido');
+    final data = {"id_usuario": rSenha.idUsuario.toString()};
+    try {
+      final output = await httpService.post('recupera_senha_token', data, null);
+      if (output.statusCode == 200) {
+        return output.data['msg'].toString();
+      } else {
+        throw SolicitaTokenSenhaError(output.data['msg'].toString());
+      }
+    } on RequestError catch (e) {
+      throw SolicitaTokenSenhaError(e.toString());
     }
   }
 
