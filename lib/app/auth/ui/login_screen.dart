@@ -10,7 +10,6 @@ import 'package:autlog_erp_front/app/components/custom_text_form_field.dart';
 import 'package:autlog_erp_front/app/home/domain/routes/home_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field_password.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -75,12 +74,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
                             TextButton(
-                              onPressed: () => Modular.to.pushNamed(
+                              onPressed: () => Navigator.of(context).pushNamed(
                                   '${AuthRoute.main}${AuthRoute.alteraSenha}'),
                               child: const Text('Alterar Senha'),
                             ),
                             TextButton(
-                              onPressed: () => Modular.to.pushNamed(
+                              onPressed: () => Navigator.of(context).pushNamed(
                                   '${AuthRoute.main}${AuthRoute.recuperaSenha}'),
                               child: const Text('Esqueceu a Senha?'),
                             ),
@@ -104,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 }
                                 if (value is LoginSuccess) {
                                   setUser.setValue(value.authUser);
-                                  Modular.to.navigate(
+                                  Navigator.of(context).pushReplacementNamed(
                                       '${HomeRoute.main}${HomeRoute.home}');
                                 }
                               },

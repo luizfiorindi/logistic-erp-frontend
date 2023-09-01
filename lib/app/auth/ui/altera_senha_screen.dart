@@ -8,7 +8,6 @@ import 'package:autlog_erp_front/app/components/custom_snack_bar.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field.dart';
 import 'package:autlog_erp_front/app/components/custom_text_form_field_password.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 
 class AlteraSenhaScreen extends StatefulWidget {
   const AlteraSenhaScreen({super.key});
@@ -39,7 +38,8 @@ class _AlteraSenhaScreenState extends State<AlteraSenhaScreen> {
               if (value is AlterarSenhaSuccess) {
                 ScaffoldMessenger.of(context).showSnackBar(
                     customSnackBarSuccess(context, value.message));
-                Modular.to.navigate('${AuthRoute.main}${AuthRoute.login}');
+                Navigator.of(context)
+                    .popAndPushNamed('${AuthRoute.main}${AuthRoute.login}');
               }
             },
           )

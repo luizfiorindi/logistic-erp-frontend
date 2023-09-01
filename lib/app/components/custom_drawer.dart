@@ -1,7 +1,6 @@
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
 import 'package:autlog_erp_front/app/ti/ui/ti_menu.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 
 import '../auth/domain/routes/auth_routes.dart';
 
@@ -46,8 +45,8 @@ class CustomDrawer extends StatelessWidget {
                   ],
                 ),
                 TextButton(
-                  onPressed: () => Modular.to
-                      .navigate('${AuthRoute.main}${AuthRoute.logout}'),
+                  onPressed: () => Navigator.of(context)
+                      .popAndPushNamed('${AuthRoute.main}${AuthRoute.logout}'),
                   style: TextButton.styleFrom(
                     foregroundColor: Theme.of(context).colorScheme.onPrimary,
                   ),

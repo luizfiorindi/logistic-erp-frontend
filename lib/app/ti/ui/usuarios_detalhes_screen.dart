@@ -12,7 +12,6 @@ import 'package:autlog_erp_front/app/ti/domain/routes/usuario_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/states/usuario_states.dart';
 import 'package:autlog_erp_front/app/ti/ui/shimmer_usuario_detalhes.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 import 'package:shimmer/shimmer.dart';
 
 class UsuarioDetalhesScreen extends StatefulWidget {
@@ -50,11 +49,11 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
             content: const Text('Confirmar a exclusão do usuário?'),
             actions: [
               TextButton(
-                  onPressed: () => Modular.to.pop(),
+                  onPressed: () => Navigator.of(context).pop(),
                   child: const Text('Cancelar')),
               TextButton(
                   onPressed: () {
-                    Modular.to.pop();
+                    Navigator.of(context).pop();
                     usuarioExcluir.setValue(usuario);
                   },
                   child: const Text('Confirmar')),
@@ -70,7 +69,7 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
         title: const CustomAppBarTitle(title: 'Detalhes Usuário'),
         actions: [
           IconButton(
-            onPressed: () => Modular.to.popAndPushNamed(
+            onPressed: () => Navigator.of(context).popAndPushNamed(
                 '${TiRoutes.main}${UsuarioRoutes.main}${UsuarioRoutes.usuarioDetalhes}'),
             icon: const Icon(Icons.add),
             tooltip: 'Novo usuário',
@@ -101,7 +100,7 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
                         .setValue((ativos: true, inativos: false, text: null));
                     ScaffoldMessenger.of(context).showSnackBar(
                         customSnackBarSuccess(context, value.message));
-                    Modular.to.pop();
+                    Navigator.of(context).pop();
                   }
                 },
               ),

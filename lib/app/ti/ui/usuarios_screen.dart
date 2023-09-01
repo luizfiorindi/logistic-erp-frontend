@@ -9,7 +9,6 @@ import 'package:autlog_erp_front/app/ti/domain/routes/ti_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/usuario_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/states/usuario_states.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 
 class UsuariosScreen extends StatefulWidget {
   const UsuariosScreen({super.key});
@@ -28,7 +27,7 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
         title: const CustomAppBarTitle(title: 'Usuários'),
         actions: [
           IconButton(
-            onPressed: () => Modular.to.pushNamed(
+            onPressed: () => Navigator.of(context).pushNamed(
                 '${TiRoutes.main}${UsuarioRoutes.main}${UsuarioRoutes.usuarioDetalhes}'),
             icon: const Icon(Icons.add),
             tooltip: 'Novo usuário',
@@ -113,9 +112,10 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
                                         title: e.id.toString(),
                                         subtitle: e.nome.toString(),
                                         status: e.ativo,
-                                        onTap: () => Modular.to.pushNamed(
-                                            '${TiRoutes.main}${UsuarioRoutes.main}${UsuarioRoutes.usuarioDetalhes}',
-                                            arguments: e),
+                                        onTap: () => Navigator.of(context)
+                                            .pushNamed(
+                                                '${TiRoutes.main}${UsuarioRoutes.main}${UsuarioRoutes.usuarioDetalhes}',
+                                                arguments: e),
                                       ),
                                     ))
                                 .toList()),
@@ -129,7 +129,7 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
                             title: state.usuario.id.toString(),
                             subtitle: state.usuario.nome.toString(),
                             status: state.usuario.ativo,
-                            onTap: () => Modular.to.pushNamed(
+                            onTap: () => Navigator.of(context).pushNamed(
                                 '${TiRoutes.main}${UsuarioRoutes.main}${UsuarioRoutes.usuarioDetalhes}',
                                 arguments: state.usuario),
                           )
