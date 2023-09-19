@@ -13,14 +13,14 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  flutter_modular: ^6.0.4+1
+  flutter_modular: ^6.3.2
   intl: any
   shimmer: ^3.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^2.0.0
+  flutter_lints: ^2.0.3
   mocktail: ^1.0.0
 
 flutter:

@@ -1,3 +1,4 @@
+import 'package:autlog_erp_front/app/core/core_module.dart';
 import 'package:autlog_erp_front/app/ti/data/usuario_repository.dart';
 import 'package:autlog_erp_front/app/ti/data/usuario_repository_api.dart';
 import 'package:autlog_erp_front/app/ti/domain/reducers/usuario_reducer.dart';
@@ -15,6 +16,9 @@ class UsuarioModule extends Module {
           onDispose: (value) => value.dispose(),
         ));
   }
+
+  @override
+  List<Module> get imports => [CoreModule()];
 
   @override
   void routes(r) {

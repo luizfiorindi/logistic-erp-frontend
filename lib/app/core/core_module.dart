@@ -1,0 +1,15 @@
+import 'package:autlog_erp_front/app/auth/data/auth_repository.dart';
+import 'package:autlog_erp_front/app/auth/data/auth_repository_api.dart';
+import 'package:autlog_erp_front/app/auth/domain/reducers/auth_reducer.dart';
+import 'package:autlog_erp_front/app/services/dio_http_service.dart';
+import 'package:autlog_erp_front/app/services/http_service.dart';
+import 'package:flutter_modular/flutter_modular.dart';
+
+class CoreModule extends Module {
+  @override
+  void exportedBinds(i) {
+    i.addSingleton<HttpService>(DioHttpService.new);
+    i.add<AuthRepository>(AuthRepositoryAPI.new);
+    i.addSingleton(AuthReducer.new);
+  }
+}
