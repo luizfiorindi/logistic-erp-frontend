@@ -18,6 +18,13 @@ class Perfil {
         acessos: PerfilAcessos(),
       );
 
+  factory Perfil.fromJson(Map<String, dynamic> json) => Perfil(
+        id: json['id'],
+        nome: json['nome'],
+        ativo: json['ativo'],
+        acessos: PerfilAcessos.fromJson(json['acessos']),
+      );
+
   final int _id;
   String _nome;
   bool _ativo;
