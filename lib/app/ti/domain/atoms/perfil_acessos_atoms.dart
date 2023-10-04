@@ -7,6 +7,8 @@ final perfilAcessosState =
     Atom<PerfilAcessosStates>(PerfilAcessosInitialState());
 final perfilAcessosDetalhesState =
     Atom<PerfilAcessosStates>(PerfilAcessosInitialState());
+final perfilAcessosTextState = Atom<String?>(null);
+final perfilAcessosKeyState = Atom<int>(0);
 
 //Actions
 final perfilAcessosSalvar = Atom<Perfil>(Perfil.empty());

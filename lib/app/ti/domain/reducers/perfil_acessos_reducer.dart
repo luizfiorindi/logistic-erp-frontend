@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:asp/asp.dart';
 import 'package:autlog_erp_front/app/ti/data/perfil_acessos_repository.dart';
 import 'package:autlog_erp_front/app/ti/domain/atoms/perfil_acessos_atoms.dart';
@@ -44,6 +46,8 @@ class PerfilAcessosReducer extends Reducer {
     try {
       final perfil = await repository.consultar(id);
       perfilAcessosState.value = PerfilAcessosConsultarSuccessState(perfil);
+      perfilAcessosTextState.setValue(perfil.nome);
+      perfilAcessosKeyState.setValue(Random().nextInt(1000));
     } on PerfilAcessosConsultarError catch (e) {
       perfilAcessosState.value = PerfilAcessosErrorState(e.toString());
     }
@@ -54,6 +58,9 @@ class PerfilAcessosReducer extends Reducer {
     final text = perfilAcessosConsultarVarios.value;
     try {
       final perfis = await repository.consultarVarios();
+      perfis.sort((a, b) => a.nome.compareTo(b.nome));
+      perfilAcessosTextState.setValue(text);
+      perfilAcessosKeyState.setValue(Random().nextInt(1000));
       if (text.isNotEmpty) {
         perfis.removeWhere((element) =>
             !element.nome.toLowerCase().contains(text.toLowerCase()));
@@ -69,6 +76,7 @@ class PerfilAcessosReducer extends Reducer {
   void dispose() {
     perfilAcessosState.value = PerfilAcessosInitialState();
     perfilAcessosDetalhesState.value = PerfilAcessosInitialState();
+    perfilAcessosTextState.value = null;
     super.dispose();
   }
 }

@@ -1,4 +1,5 @@
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
+import 'package:autlog_erp_front/app/ti/domain/routes/perfil_acessos_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/ti_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/usuario_routes.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,8 @@ class TIMenu extends StatelessWidget {
   final mainRoute = TiRoutes.main;
   final usMRoute = UsuarioRoutes.main;
   final us = UsuarioRoutes.usuarios;
+  final paMRoute = PerfilAcessosRoutes.main;
+  final perfilAcessos = PerfilAcessosRoutes.perfis;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +33,12 @@ class TIMenu extends StatelessWidget {
                 trailing: const Icon(Icons.keyboard_arrow_right),
                 onTap: () => Navigator.of(context)
                     .popAndPushNamed('$mainRoute$usMRoute$us'),
+              ),
+              ListTile(
+                title: const Text('Perfil Acessos'),
+                trailing: const Icon(Icons.keyboard_arrow_right),
+                onTap: () => Navigator.of(context)
+                    .popAndPushNamed('$mainRoute$paMRoute$perfilAcessos'),
               ),
             ],
           );
