@@ -10,8 +10,8 @@ import 'package:flutter_modular/flutter_modular.dart';
 class DioHttpService implements HttpService {
   DioHttpService() : dio = Dio() {
     dio.options.baseUrl = 'http://localhost:5000/';
-    dio.options.connectTimeout = const Duration(seconds: 5);
     dio.options.receiveTimeout = const Duration(seconds: 5);
+    dio.options.headers['Content-Type'] = 'application/json';
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
         final authUser = user.value;
@@ -85,7 +85,7 @@ class DioHttpService implements HttpService {
         statusMessage: response.statusMessage,
       );
     } on DioException catch (e) {
-      if (e.response != null) {
+      if (e.response != null && e.response!.statusCode != 500) {
         return HttpOutput(
           data: e.response!.data,
           headers: e.response!.headers.toString(),
