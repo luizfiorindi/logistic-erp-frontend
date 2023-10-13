@@ -21,7 +21,7 @@ class AuthRepositoryAPI implements AuthRepository {
     final data = jsonEncode({'id_usuario': user});
     final header = {'Authorization': 'Bearer $accessToken'};
     try {
-      final output = await httpService.post('/usuario_acessos', data, header);
+      final output = await httpService.post('usuario_acessos', data, header);
       if (output.statusCode == 200) {
         final acessos = UserAccess.fromJson(output.data['acessos']);
         return acessos;
@@ -37,7 +37,7 @@ class AuthRepositoryAPI implements AuthRepository {
   Future<AuthUser> getLogin(Login login) async {
     final data = login.toJson();
     try {
-      final output = await httpService.post('/login', data, null);
+      final output = await httpService.post('login', data, null);
 
       if (output.statusCode == 200) {
         final loginData = Login.fromJson(output.data);
@@ -81,7 +81,7 @@ class AuthRepositoryAPI implements AuthRepository {
         throw AtualizaTokenError(output.data['msg'].toString());
       }
     } on RequestError catch (e) {
-      throw RequestError(message: e.toString());
+      throw AtualizaTokenError(e.toString());
     }
   }
 
