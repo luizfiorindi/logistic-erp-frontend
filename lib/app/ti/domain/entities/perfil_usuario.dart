@@ -18,6 +18,7 @@ class PerfilUsuario {
   List<Perfil> get perfis => _perfis;
   void setPerfis(List<Perfil> perfis) {
     perfis.removeWhere((element) => element.ativo == false);
+    perfis.sort((a, b) => a.nome.compareTo(b.nome));
     _perfis = perfis;
   }
 

@@ -3,6 +3,8 @@ import 'package:autlog_erp_front/app/auth/data/auth_repository_api.dart';
 import 'package:autlog_erp_front/app/auth/domain/reducers/auth_reducer.dart';
 import 'package:autlog_erp_front/app/services/dio_http_service.dart';
 import 'package:autlog_erp_front/app/services/http_service.dart';
+import 'package:autlog_erp_front/app/ti/data/perfil_acessos_repository.dart';
+import 'package:autlog_erp_front/app/ti/data/perfil_acessos_repository_api.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 class CoreModule extends Module {
@@ -11,5 +13,6 @@ class CoreModule extends Module {
     i.addSingleton<HttpService>(DioHttpService.new);
     i.add<AuthRepository>(AuthRepositoryAPI.new);
     i.addSingleton(AuthReducer.new);
+    i.add<PerfilAcessosRepository>(PerfilAcessosRepositoryAPI.new);
   }
 }

@@ -7,6 +7,7 @@ import 'package:autlog_erp_front/app/components/custom_text_form_field_password.
 import 'package:autlog_erp_front/app/components/upper_case_input_formatter.dart';
 import 'package:autlog_erp_front/app/ti/domain/atoms/usuario_atoms.dart';
 import 'package:autlog_erp_front/app/ti/domain/entities/usuario.dart';
+import 'package:autlog_erp_front/app/ti/domain/routes/perfil_usuario_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/ti_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/routes/usuario_routes.dart';
 import 'package:autlog_erp_front/app/ti/domain/states/usuario_states.dart';
@@ -74,6 +75,11 @@ class _UsuarioDetalhesScreenState extends State<UsuarioDetalhesScreen> {
             icon: const Icon(Icons.add),
             tooltip: 'Novo usuário',
           ),
+          IconButton(
+              onPressed: () => Navigator.of(context).pushNamed(
+                  '${TiRoutes.main}${PerfilUsuarioRoutes.main}${PerfilUsuarioRoutes.perfilUsuario}${usuario.id}'),
+              icon: const Icon(Icons.key_rounded),
+              tooltip: 'Perfil'),
         ],
       ),
       body: Align(

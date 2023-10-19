@@ -54,7 +54,11 @@ class PerfilUsuarioRepositoryAPI implements PerfilUsuarioRepository {
       perfilUsuario.setPerfis(perfis);
       switch (output.statusCode) {
         case 200:
-          final perfisUsuario = output.data['perfis_usuario'];
+          final data = output.data['perfis_usuario'];
+          final List<Map<String, dynamic>> perfisUsuario = [];
+          for (var perfil in data) {
+            perfisUsuario.add({'id': perfil['id'], 'nome': perfil['nome']});
+          }
           perfilUsuario.setPerfisUsuario(perfisUsuario);
           break;
         case 404:

@@ -10,7 +10,7 @@ import 'package:flutter_modular/flutter_modular.dart';
 class DioHttpService implements HttpService {
   DioHttpService() : dio = Dio() {
     dio.options.baseUrl = 'http://localhost:5000/';
-    dio.options.receiveTimeout = const Duration(seconds: 5);
+    dio.options.receiveTimeout = const Duration(seconds: 120);
     dio.options.headers['Content-Type'] = 'application/json';
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
@@ -41,7 +41,7 @@ class DioHttpService implements HttpService {
             }
           }
         }
-        return handler.next(e);
+        return handler.reject(e);
       },
     ));
   }
