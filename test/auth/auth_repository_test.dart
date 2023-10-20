@@ -302,4 +302,68 @@ void main() {
           throwsA(isA<SolicitaTokenSenhaError>()));
     });
   });
+
+  group('Auth Repository alteraSenhaToken |', () {
+    setUp(() {
+      httpService = MockHttpService();
+      repository = AuthRepositoryAPI(httpService);
+    });
+
+    test('Deve executar o método alteraSenhaToken para statuscode 200', () {
+      const url1 = "valida_token_senha";
+      const url2 = "altera_senha_token";
+      final output1 = HttpOutput(data: {"msg": ""}, statusCode: 200);
+      final output2 = HttpOutput(data: {"msg": ""}, statusCode: 200);
+      when(() => httpService.post(url1, any(), null))
+          .thenAnswer((_) async => output1);
+      when(() => httpService.post(url2, any(), null))
+          .thenAnswer((_) async => output2);
+      final rSenha = RecuperaSenha.empty();
+      expect(repository.alteraSenhaToken(rSenha), completion(isA<void>()));
+    });
+
+    test(
+        'Deve executar o método alteraSenhaToken e lançar erro para status code 400',
+        () {
+      const url1 = "valida_token_senha";
+      const url2 = "altera_senha_token";
+      final output1 = HttpOutput(data: {"msg": ""}, statusCode: 400);
+      final output2 = HttpOutput(data: {"msg": ""}, statusCode: 200);
+      when(() => httpService.post(url1, any(), null))
+          .thenAnswer((_) async => output1);
+      when(() => httpService.post(url2, any(), null))
+          .thenAnswer((_) async => output2);
+      final rSenha = RecuperaSenha.empty();
+      expect(repository.alteraSenhaToken(rSenha),
+          throwsA(isA<AlteraSenhaTokenError>()));
+    });
+
+    test(
+        'Deve executar o método alteraSenhaToken e lançar erro para status code 400 parte 2',
+        () {
+      const url1 = "valida_token_senha";
+      const url2 = "altera_senha_token";
+      final output1 = HttpOutput(data: {"msg": ""}, statusCode: 200);
+      final output2 = HttpOutput(data: {"msg": ""}, statusCode: 400);
+      when(() => httpService.post(url1, any(), null))
+          .thenAnswer((_) async => output1);
+      when(() => httpService.post(url2, any(), null))
+          .thenAnswer((_) async => output2);
+      final rSenha = RecuperaSenha.empty();
+      expect(repository.alteraSenhaToken(rSenha),
+          throwsA(isA<AlteraSenhaTokenError>()));
+    });
+
+    test(
+        'Deve executar o método alteraSenhaToken e lançar erro para erro de servidor (500)',
+        () {
+      const url1 = "valida_token_senha";
+      const url2 = "altera_senha_token";
+      when(() => httpService.post(url1, any(), null)).thenThrow(RequestError());
+      when(() => httpService.post(url2, any(), null)).thenThrow(RequestError());
+      final rSenha = RecuperaSenha.empty();
+      expect(repository.alteraSenhaToken(rSenha),
+          throwsA(isA<AlteraSenhaTokenError>()));
+    });
+  });
 }

@@ -102,12 +102,29 @@ class AuthRepositoryAPI implements AuthRepository {
 
   @override
   Future<void> alteraSenhaToken(RecuperaSenha rSenha) async {
-    //TODO: alterar para chamada na API
-    if (rSenha.idUsuario.toString() == 'valido') {
-      await Future.delayed(const Duration(seconds: 2));
-    } else {
-      await Future.delayed(const Duration(seconds: 2));
-      throw AlteraSenhaTokenError('Senha não alterada');
+    final data1 = {
+      "id_usuario": rSenha.idUsuario.toString(),
+      "token": rSenha.token
+    };
+    final data2 = {
+      "id_usuario": rSenha.idUsuario.toString(),
+      "nova_senha": rSenha.novaSenha.toString()
+    };
+    const url1 = "valida_token_senha";
+    const url2 = "altera_senha_token";
+    try {
+      final output1 = await httpService.post(url1, data1, null);
+      if (output1.statusCode != 200) {
+        final msg = output1.data['msg'].toString();
+        throw AlteraSenhaTokenError(msg);
+      }
+      final output2 = await httpService.post(url2, data2, null);
+      if (output2.statusCode != 200) {
+        final msg = output2.data['msg'].toString();
+        throw AlteraSenhaTokenError(msg);
+      }
+    } on RequestError catch (e) {
+      throw AlteraSenhaTokenError(e.message.toString());
     }
   }
 }
