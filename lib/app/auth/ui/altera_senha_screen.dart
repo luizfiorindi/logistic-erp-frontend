@@ -1,7 +1,6 @@
 import 'package:asp/asp.dart';
 import 'package:autlog_erp_front/app/auth/domain/atoms/altera_senha_atoms.dart';
 import 'package:autlog_erp_front/app/auth/domain/entities/altera_senha.dart';
-import 'package:autlog_erp_front/app/auth/domain/routes/auth_routes.dart';
 import 'package:autlog_erp_front/app/auth/domain/states/alterar_senha_state.dart';
 import 'package:autlog_erp_front/app/components/custom_appbar_title.dart';
 import 'package:autlog_erp_front/app/components/custom_snack_bar.dart';
@@ -38,8 +37,7 @@ class _AlteraSenhaScreenState extends State<AlteraSenhaScreen> {
               if (value is AlterarSenhaSuccess) {
                 ScaffoldMessenger.of(context).showSnackBar(
                     customSnackBarSuccess(context, value.message));
-                Navigator.of(context)
-                    .popAndPushNamed('${AuthRoute.main}${AuthRoute.login}');
+                Navigator.of(context).maybePop();
               }
             },
           )

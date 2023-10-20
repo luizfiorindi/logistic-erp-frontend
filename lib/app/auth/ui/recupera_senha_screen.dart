@@ -46,6 +46,7 @@ class RecuperaSenhaScreen extends StatelessWidget {
               if (value is RsAlteraSenhaTokenSuccess) {
                 ScaffoldMessenger.of(context).showSnackBar(
                     customSnackBarSuccess(context, value.message));
+                Navigator.of(context).maybePop();
               }
               if (value is RsAlteraSenhaTokenFailure) {
                 ScaffoldMessenger.of(context)
