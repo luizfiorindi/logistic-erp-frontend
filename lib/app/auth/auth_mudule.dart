@@ -12,9 +12,18 @@ import 'package:flutter_modular/flutter_modular.dart';
 class AuthModule extends Module {
   @override
   void binds(i) {
-    i.addSingleton(LoginReducer.new);
-    i.addSingleton(AlteraSenhaReducer.new);
-    i.addSingleton(RecuperaSenhaReducer.new);
+    i.addSingleton<LoginReducer>(LoginReducer.new,
+        config: BindConfig(
+          onDispose: (value) => value.dispose(),
+        ));
+    i.addSingleton<AlteraSenhaReducer>(AlteraSenhaReducer.new,
+        config: BindConfig(
+          onDispose: (value) => value.dispose(),
+        ));
+    i.addSingleton<RecuperaSenhaReducer>(RecuperaSenhaReducer.new,
+        config: BindConfig(
+          onDispose: (value) => value.dispose(),
+        ));
   }
 
   @override

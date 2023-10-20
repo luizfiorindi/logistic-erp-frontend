@@ -10,7 +10,10 @@ class PerfilUsuarioModule extends Module {
   @override
   void binds(i) {
     i.add<PerfilUsuarioRepository>(PerfilUsuarioRepositoryAPI.new);
-    i.addSingleton(PerfilUsuarioReducer.new);
+    i.addSingleton<PerfilUsuarioReducer>(PerfilUsuarioReducer.new,
+        config: BindConfig(
+          onDispose: (value) => value.dispose(),
+        ));
   }
 
   @override
