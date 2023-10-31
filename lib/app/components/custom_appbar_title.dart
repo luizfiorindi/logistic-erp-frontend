@@ -12,8 +12,8 @@ class CustomAppBarTitle extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         GestureDetector(
-          onTap: () => Navigator.of(context)
-              .popAndPushNamed('${HomeRoute.main}${HomeRoute.home}'),
+          onTap: () => Navigator.of(context).pushNamedAndRemoveUntil(
+              '${HomeRoute.main}${HomeRoute.home}', (route) => false),
           child: const Image(
             image: AssetImage('assets/images/logo-branco.png'),
             height: 34,

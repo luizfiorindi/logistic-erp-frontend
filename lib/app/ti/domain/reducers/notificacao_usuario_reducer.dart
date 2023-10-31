@@ -29,6 +29,7 @@ class NotificacaoUsuarioReducer extends Reducer {
     } on ConsultarNotificacaoError catch (e) {
       notificacaoUsuarioState.value =
           NotificacaoUsuarioErrorState(e.toString());
+      notificacaoUsuarioDisponiveis.value = [];
     }
   }
 
@@ -46,6 +47,7 @@ class NotificacaoUsuarioReducer extends Reducer {
     } on ConsultarNotificacaoUsuarioError catch (e) {
       notificacaoUsuarioState.value =
           NotificacaoUsuarioErrorState(e.toString());
+      notificacaoUsuarioAtribuidas.value = [];
     }
   }
 
@@ -86,5 +88,6 @@ class NotificacaoUsuarioReducer extends Reducer {
     notificacaoUsuarioState.value = NotificacaoUsuarioInitialState();
     notificacaoUsuarioDisponiveis.value = [];
     notificacaoUsuarioAtribuidas.value = [];
+    super.dispose();
   }
 }
