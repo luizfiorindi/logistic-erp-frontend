@@ -4,12 +4,14 @@ import 'package:autlog_erp_front/app/auth/domain/errors/auth_errors.dart';
 import 'package:autlog_erp_front/app/services/errors/http_errors.dart';
 import 'package:autlog_erp_front/app/services/http_output.dart';
 import 'package:autlog_erp_front/app/services/http_service.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 class DioHttpService implements HttpService {
+  final baseURL = dotenv.get('BASE_URL_API');
   DioHttpService() : dio = Dio() {
-    dio.options.baseUrl = 'http://localhost:5000/';
+    dio.options.baseUrl = baseURL;
     dio.options.receiveTimeout = const Duration(seconds: 120);
     dio.options.headers['Content-Type'] = 'application/json';
     dio.interceptors.add(InterceptorsWrapper(
