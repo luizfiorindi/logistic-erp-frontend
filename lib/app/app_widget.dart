@@ -19,6 +19,7 @@ class AppWidget extends StatelessWidget {
       ],
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        useMaterial3: false,
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color.fromRGBO(22, 60, 117, 1),
           brightness: Brightness.light,
