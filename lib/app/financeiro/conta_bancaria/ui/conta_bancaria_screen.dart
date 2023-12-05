@@ -41,7 +41,7 @@ class _ContaBancariaScreenState extends State<ContaBancariaScreen> {
         ]);
     return Scaffold(
       appBar: AppBar(
-        title: const CustomAppBarTitle(title: 'Contas Bancária'),
+        title: const CustomAppBarTitle(title: 'Contas Bancárias'),
         actions: [
           IconButton(
             onPressed: () => _detalhesNavigation(context, null),
