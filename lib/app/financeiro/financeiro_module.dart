@@ -11,6 +11,10 @@ import 'package:autlog_erp_front/app/financeiro/conta_bancaria/conta_bancaria_mo
 import 'package:autlog_erp_front/app/financeiro/conta_bancaria/data/conta_bancaria_repository.dart';
 import 'package:autlog_erp_front/app/financeiro/conta_bancaria/data/conta_bancaria_repository_api.dart';
 import 'package:autlog_erp_front/app/financeiro/conta_bancaria/domain/routes/conta_bancaria_routes.dart';
+import 'package:autlog_erp_front/app/financeiro/plano_contas/data/plano_contas_repository.dart';
+import 'package:autlog_erp_front/app/financeiro/plano_contas/data/plano_contas_repository_api.dart';
+import 'package:autlog_erp_front/app/financeiro/plano_contas/domain/routes/plano_contas_routes.dart';
+import 'package:autlog_erp_front/app/financeiro/plano_contas/plano_contas_module.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 class FinanceiroModule extends Module {
@@ -22,6 +26,7 @@ class FinanceiroModule extends Module {
     i.add<BancoRepository>(BancoRepositoryAPI.new);
     i.add<ContaBancariaRepository>(ContaBancariaRepositoryAPI.new);
     i.add<CentroCustoRepository>(CentroCustoRepositoryAPI.new);
+    i.add<PlanoContasRepository>(PlanoContasRepositoryAPI.new);
   }
 
   @override
@@ -29,5 +34,6 @@ class FinanceiroModule extends Module {
     r.module(BancoRoutes.main, module: BancoModule());
     r.module(ContaBancariaRoutes.main, module: ContaBancariaModule());
     r.module(CentroCustoRoutes.main, module: CentroCustoModule());
+    r.module(PlanoContasRoutes.main, module: PlanoContasModule());
   }
 }

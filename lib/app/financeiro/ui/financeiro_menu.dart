@@ -2,6 +2,7 @@ import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
 import 'package:autlog_erp_front/app/financeiro/bancos/domain/routes/banco_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/centro_custo/domain/routes/centro_custo_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/conta_bancaria/domain/routes/conta_bancaria_routes.dart';
+import 'package:autlog_erp_front/app/financeiro/plano_contas/domain/routes/plano_contas_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/routes/financeiro_routes.dart';
 import 'package:flutter/material.dart';
 
@@ -16,6 +17,8 @@ class FinanceiroMenu extends StatelessWidget {
   final contaBancariaRoute = ContaBancariaRoutes.contaBancaria;
   final centroCustoMainRoute = CentroCustoRoutes.main;
   final centroCustoRoute = CentroCustoRoutes.centroCusto;
+  final planoContasMainRoute = PlanoContasRoutes.main;
+  final planoContasRoute = PlanoContasRoutes.planoContas;
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +48,12 @@ class FinanceiroMenu extends StatelessWidget {
                 trailing: const Icon(Icons.keyboard_arrow_right),
                 onTap: () => Navigator.of(context).popAndPushNamed(
                     '$mainRoute$centroCustoMainRoute$centroCustoRoute'),
+              ),
+              ListTile(
+                title: const Text('Plano de Contas'),
+                trailing: const Icon(Icons.keyboard_arrow_right),
+                onTap: () => Navigator.of(context).popAndPushNamed(
+                    '$mainRoute$planoContasMainRoute$planoContasRoute'),
               ),
             ],
           );
