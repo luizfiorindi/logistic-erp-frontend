@@ -10,6 +10,7 @@ class CustomTextFormFieldPassword extends StatefulWidget {
     this.onChanged,
     this.errorText,
     this.isDense = true,
+    this.onFieldSubmitted,
   });
 
   final TextEditingController? controller;
@@ -19,6 +20,7 @@ class CustomTextFormFieldPassword extends StatefulWidget {
   final Function(String? value)? onChanged;
   final String? errorText;
   final bool? isDense;
+  final Function(String? value)? onFieldSubmitted;
 
   @override
   State<CustomTextFormFieldPassword> createState() =>
@@ -42,6 +44,7 @@ class _CustomTextFormFieldPasswordState
       controller: widget.controller,
       validator: widget.validator,
       onChanged: widget.onChanged,
+      onFieldSubmitted: widget.onFieldSubmitted,
       decoration: InputDecoration(
         border: const OutlineInputBorder(),
         labelText: widget.labelText,

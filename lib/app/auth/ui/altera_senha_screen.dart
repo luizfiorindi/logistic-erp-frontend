@@ -19,6 +19,12 @@ class _AlteraSenhaScreenState extends State<AlteraSenhaScreen> {
   final alteraSenha = AlteraSenha.empty();
   final _formKey = GlobalKey<FormState>();
 
+  void _onSubmitted() {
+    if (_formKey.currentState!.validate()) {
+      alteraSenhaSubmit.setValue(alteraSenha);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -78,6 +84,7 @@ class _AlteraSenhaScreenState extends State<AlteraSenhaScreen> {
                       isDense: true,
                       onChanged: (value) => alteraSenha.setrdNovaSenha(value),
                       validator: (_) => alteraSenha.validaRedigiteNovaSenha(),
+                      onFieldSubmitted: (_) => _onSubmitted(),
                     ),
                     const SizedBox(height: 12),
                     RxBuilder(builder: (_) {
@@ -87,11 +94,7 @@ class _AlteraSenhaScreenState extends State<AlteraSenhaScreen> {
                         child: ElevatedButton(
                           onPressed: state is AlterarSenhaLoading
                               ? null
-                              : () {
-                                  if (_formKey.currentState!.validate()) {
-                                    alteraSenhaSubmit.setValue(alteraSenha);
-                                  }
-                                },
+                              : () => _onSubmitted(),
                           child: state is AlterarSenhaLoading
                               ? const CircularProgressIndicator()
                               : const Text('Confirmar'),

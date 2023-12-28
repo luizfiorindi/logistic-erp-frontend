@@ -23,6 +23,12 @@ class RecuperaSenhaScreen extends StatelessWidget {
     }
   }
 
+  void _onSubmitted() {
+    if (_formKey.currentState!.validate()) {
+      rsAlteraSenhaToken.setValue(recuperaSenha);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final rsState = context.select(() => recuperaSenhaState.value);
@@ -109,6 +115,7 @@ class RecuperaSenhaScreen extends StatelessWidget {
                       labelText: 'Redigite nova senha',
                       onChanged: (value) => recuperaSenha.setrdNovaSenha(value),
                       validator: (_) => recuperaSenha.validaRedigiteNovaSenha(),
+                      onFieldSubmitted: (_) => _onSubmitted(),
                     ),
                     const SizedBox(height: 12),
                     SizedBox(
@@ -117,11 +124,7 @@ class RecuperaSenhaScreen extends StatelessWidget {
                       child: ElevatedButton(
                           onPressed: rsState is RsLoading
                               ? null
-                              : () {
-                                  if (_formKey.currentState!.validate()) {
-                                    rsAlteraSenhaToken.setValue(recuperaSenha);
-                                  }
-                                },
+                              : () => _onSubmitted(),
                           child: const Text('Alterar Senha')),
                     ),
                   ],

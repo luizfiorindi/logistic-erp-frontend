@@ -16,6 +16,7 @@ class CustomTextFormField extends StatelessWidget {
     this.initialValue,
     this.readOnly = false,
     this.inputFormatters,
+    this.onFieldSubmitted,
   });
 
   final String? Function(String? text)? validator;
@@ -30,6 +31,7 @@ class CustomTextFormField extends StatelessWidget {
   final String? initialValue;
   final bool readOnly;
   final List<TextInputFormatter>? inputFormatters;
+  final Function(String? value)? onFieldSubmitted;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +39,7 @@ class CustomTextFormField extends StatelessWidget {
       validator: validator,
       controller: controller,
       onChanged: onChanged,
+      onFieldSubmitted: onFieldSubmitted,
       initialValue: initialValue,
       readOnly: readOnly,
       inputFormatters: inputFormatters,

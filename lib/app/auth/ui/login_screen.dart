@@ -22,6 +22,13 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final login = Login.empty();
 
+  void _onSubmitted() {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+    setLogin.setValue(login);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -69,6 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           tooltip: 'Mostrar Senha',
                           onChanged: (value) => login.setSenha(value),
                           isDense: true,
+                          onFieldSubmitted: (_) => _onSubmitted(),
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -115,13 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               return ElevatedButton(
                                 onPressed: state is LoginLoading
                                     ? null
-                                    : () {
-                                        if (!_formKey.currentState!
-                                            .validate()) {
-                                          return;
-                                        }
-                                        setLogin.setValue(login);
-                                      },
+                                    : () => _onSubmitted(),
                                 child: state is LoginLoading
                                     ? const SizedBox(
                                         height: 20,
