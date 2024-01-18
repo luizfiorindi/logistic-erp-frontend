@@ -1,5 +1,6 @@
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
 import 'package:autlog_erp_front/app/financeiro/bancos/domain/routes/banco_routes.dart';
+import 'package:autlog_erp_front/app/financeiro/categoria_caixinha/domain/routes/categoria_caixinha_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/centro_custo/domain/routes/centro_custo_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/conta_bancaria/domain/routes/conta_bancaria_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/plano_contas/domain/routes/plano_contas_routes.dart';
@@ -19,6 +20,8 @@ class FinanceiroMenu extends StatelessWidget {
   final centroCustoRoute = CentroCustoRoutes.centroCusto;
   final planoContasMainRoute = PlanoContasRoutes.main;
   final planoContasRoute = PlanoContasRoutes.planoContas;
+  final categoriaCaixinhaMainRoute = CategoriaCaixinhaRoutes.main;
+  final categoriaCaixinhaRoute = CategoriaCaixinhaRoutes.categoriaCaixinha;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +57,17 @@ class FinanceiroMenu extends StatelessWidget {
                 trailing: const Icon(Icons.keyboard_arrow_right),
                 onTap: () => Navigator.of(context).popAndPushNamed(
                     '$mainRoute$planoContasMainRoute$planoContasRoute'),
+              ),
+              ExpansionTile(
+                title: const Text('Caixinha'),
+                children: [
+                  ListTile(
+                    title: const Text('Categoria Caixinha'),
+                    trailing: const Icon(Icons.keyboard_arrow_right),
+                    onTap: () => Navigator.of(context).popAndPushNamed(
+                        '$mainRoute$categoriaCaixinhaMainRoute$categoriaCaixinhaRoute'),
+                  ),
+                ],
               ),
             ],
           );

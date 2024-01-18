@@ -3,6 +3,10 @@ import 'package:autlog_erp_front/app/financeiro/bancos/banco_module.dart';
 import 'package:autlog_erp_front/app/financeiro/bancos/data/banco_repository.dart';
 import 'package:autlog_erp_front/app/financeiro/bancos/data/banco_repository_api.dart';
 import 'package:autlog_erp_front/app/financeiro/bancos/domain/routes/banco_routes.dart';
+import 'package:autlog_erp_front/app/financeiro/categoria_caixinha/categoria_caixinha_module.dart';
+import 'package:autlog_erp_front/app/financeiro/categoria_caixinha/data/categoria_caixinha_repository.dart';
+import 'package:autlog_erp_front/app/financeiro/categoria_caixinha/data/categoria_caixinha_repository_api.dart';
+import 'package:autlog_erp_front/app/financeiro/categoria_caixinha/domain/routes/categoria_caixinha_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/centro_custo/centro_custo_module.dart';
 import 'package:autlog_erp_front/app/financeiro/centro_custo/data/centro_custo_repository.dart';
 import 'package:autlog_erp_front/app/financeiro/centro_custo/data/centro_custo_repository_api.dart';
@@ -27,6 +31,7 @@ class FinanceiroModule extends Module {
     i.add<ContaBancariaRepository>(ContaBancariaRepositoryAPI.new);
     i.add<CentroCustoRepository>(CentroCustoRepositoryAPI.new);
     i.add<PlanoContasRepository>(PlanoContasRepositoryAPI.new);
+    i.add<CategoriaCaixinhaRepository>(CategoriaCaixinhaRepositoryAPI.new);
   }
 
   @override
@@ -35,5 +40,6 @@ class FinanceiroModule extends Module {
     r.module(ContaBancariaRoutes.main, module: ContaBancariaModule());
     r.module(CentroCustoRoutes.main, module: CentroCustoModule());
     r.module(PlanoContasRoutes.main, module: PlanoContasModule());
+    r.module(CategoriaCaixinhaRoutes.main, module: CategoriaCaixinhaModule());
   }
 }
