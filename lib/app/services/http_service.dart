@@ -8,4 +8,6 @@ abstract interface class HttpService {
     Object data,
     Map<String, dynamic>? header,
   );
+
+  Future<HttpOutput> download(String url, String path);
 }

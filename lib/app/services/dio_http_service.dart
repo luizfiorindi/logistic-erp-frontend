@@ -61,7 +61,7 @@ class DioHttpService implements HttpService {
         statusMessage: response.statusMessage,
       );
     } on DioException catch (e) {
-      if (e.response != null) {
+      if (e.response != null && e.response!.statusCode != 500) {
         return HttpOutput(
           data: e.response!.data,
           headers: e.response!.headers.toString(),
@@ -80,6 +80,30 @@ class DioHttpService implements HttpService {
     try {
       final response =
           await dio.post(url, data: data, options: Options(headers: header));
+      return HttpOutput(
+        data: response.data,
+        headers: response.headers.toString(),
+        statusCode: response.statusCode,
+        statusMessage: response.statusMessage,
+      );
+    } on DioException catch (e) {
+      if (e.response != null && e.response!.statusCode != 500) {
+        return HttpOutput(
+          data: e.response!.data,
+          headers: e.response!.headers.toString(),
+          statusCode: e.response!.statusCode,
+          statusMessage: e.response!.statusMessage,
+        );
+      } else {
+        throw RequestError();
+      }
+    }
+  }
+
+  @override
+  Future<HttpOutput> download(String url, String path) async {
+    try {
+      final response = await dio.download(url, path);
       return HttpOutput(
         data: response.data,
         headers: response.headers.toString(),

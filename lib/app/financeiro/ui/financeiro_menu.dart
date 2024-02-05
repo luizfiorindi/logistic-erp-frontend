@@ -1,5 +1,6 @@
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
 import 'package:autlog_erp_front/app/financeiro/bancos/domain/routes/banco_routes.dart';
+import 'package:autlog_erp_front/app/financeiro/caixinha/domain/routes/caixinha_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/categoria_caixinha/domain/routes/categoria_caixinha_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/centro_custo/domain/routes/centro_custo_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/conta_bancaria/domain/routes/conta_bancaria_routes.dart';
@@ -22,6 +23,9 @@ class FinanceiroMenu extends StatelessWidget {
   final planoContasRoute = PlanoContasRoutes.planoContas;
   final categoriaCaixinhaMainRoute = CategoriaCaixinhaRoutes.main;
   final categoriaCaixinhaRoute = CategoriaCaixinhaRoutes.categoriaCaixinha;
+  final caixinhaMainRoute = CaixinhaRoutes.main;
+  final caixinhaConsultaRoute = CaixinhaRoutes.consultaCaixinha;
+  final caixinhaLancamentoRoute = CaixinhaRoutes.lancamentoCaixinha;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +70,18 @@ class FinanceiroMenu extends StatelessWidget {
                     trailing: const Icon(Icons.keyboard_arrow_right),
                     onTap: () => Navigator.of(context).popAndPushNamed(
                         '$mainRoute$categoriaCaixinhaMainRoute$categoriaCaixinhaRoute'),
+                  ),
+                  ListTile(
+                    title: const Text('Consulta Caixinha'),
+                    trailing: const Icon(Icons.keyboard_arrow_right),
+                    onTap: () => Navigator.of(context).popAndPushNamed(
+                        '$mainRoute$caixinhaMainRoute$caixinhaConsultaRoute'),
+                  ),
+                  ListTile(
+                    title: const Text('Lançamento Caixinha'),
+                    trailing: const Icon(Icons.keyboard_arrow_right),
+                    onTap: () => Navigator.of(context).popAndPushNamed(
+                        '$mainRoute$caixinhaMainRoute$caixinhaLancamentoRoute'),
                   ),
                 ],
               ),
