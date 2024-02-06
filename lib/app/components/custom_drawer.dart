@@ -5,10 +5,28 @@ import 'package:flutter/material.dart';
 
 import '../auth/domain/routes/auth_routes.dart';
 
+enum ExpansionMenu {
+  financeiro,
+  ti,
+}
+
 class CustomDrawer extends StatelessWidget {
-  const CustomDrawer({required this.user, super.key});
+  CustomDrawer({required this.user, super.key});
 
   final AuthUser user;
+  final financeiroController = ExpansionTileController();
+  final tiController = ExpansionTileController();
+
+  void setCollapsedMenu(ExpansionMenu currentMenu) {
+    switch (currentMenu) {
+      case ExpansionMenu.financeiro:
+        tiController.collapse();
+        break;
+      case ExpansionMenu.ti:
+        financeiroController.collapse();
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,8 +74,16 @@ class CustomDrawer extends StatelessWidget {
               ],
             ),
           ),
-          FinanceiroMenu(user: user),
-          TIMenu(user: user),
+          FinanceiroMenu(
+            user: user,
+            controller: financeiroController,
+            callback: setCollapsedMenu,
+          ),
+          TIMenu(
+            user: user,
+            controller: tiController,
+            callback: setCollapsedMenu,
+          ),
         ],
       ),
     );

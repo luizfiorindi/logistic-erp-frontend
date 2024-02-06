@@ -1,4 +1,5 @@
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
+import 'package:autlog_erp_front/app/components/custom_drawer.dart';
 import 'package:autlog_erp_front/app/financeiro/bancos/domain/routes/banco_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/caixinha/domain/routes/caixinha_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/categoria_caixinha/domain/routes/categoria_caixinha_routes.dart';
@@ -9,9 +10,16 @@ import 'package:autlog_erp_front/app/financeiro/routes/financeiro_routes.dart';
 import 'package:flutter/material.dart';
 
 class FinanceiroMenu extends StatelessWidget {
-  FinanceiroMenu({required this.user, super.key});
+  FinanceiroMenu(
+      {required this.user,
+      super.key,
+      required this.controller,
+      required this.callback});
 
   final AuthUser user;
+  final ExpansionTileController controller;
+  final Function callback;
+
   final mainRoute = FinanceiroRoutes.main;
   final bancoMainRoute = BancoRoutes.main;
   final bancosRoute = BancoRoutes.bancos;
@@ -32,6 +40,9 @@ class FinanceiroMenu extends StatelessWidget {
     return !user.acessos!.menuFinanceiro
         ? Container()
         : ExpansionTile(
+            controller: controller,
+            onExpansionChanged: (value) =>
+                value ? callback(ExpansionMenu.financeiro) : null,
             title: const Text(
               'Financeiro',
               style: TextStyle(fontWeight: FontWeight.w600),
