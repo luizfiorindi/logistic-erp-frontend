@@ -148,6 +148,15 @@ class _CaixinhaScreenState extends State<CaixinhaScreen> {
                       },
                     ),
                     rxObserver(
+                      () => caixinhaExportarGeralState.value,
+                      effect: (state) {
+                        if (state is CaixinhaErrorState) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                              customSnackBarError(context, state.message));
+                        }
+                      },
+                    ),
+                    rxObserver(
                       () => caixinhaConsultarCategoriaState.value,
                       effect: (state) {
                         if (state is CaixinhaErrorState) {
@@ -305,6 +314,12 @@ class _CaixinhaScreenState extends State<CaixinhaScreen> {
                         icon: const Icon(Icons.download),
                         tooltip: 'Baixar arquivo',
                       );
+                    }
+                    if (state is CaixinhaLoadingState) {
+                      return const SizedBox(
+                          height: 25,
+                          width: 25,
+                          child: CircularProgressIndicator());
                     }
                     return IconButton(
                       onPressed: () => state is CaixinhaLoadingState
