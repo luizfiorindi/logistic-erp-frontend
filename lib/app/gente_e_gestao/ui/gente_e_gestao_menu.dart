@@ -1,0 +1,48 @@
+import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
+import 'package:autlog_erp_front/app/components/custom_drawer.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/genero/domain/routes/genero_routes.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/routes/gente_e_gestao_routes.dart';
+import 'package:flutter/material.dart';
+
+class GenteEGestaoMenu extends StatelessWidget {
+  const GenteEGestaoMenu({
+    super.key,
+    required this.user,
+    required this.controller,
+    required this.callback,
+  });
+
+  final AuthUser user;
+  final ExpansionTileController controller;
+  final Function callback;
+
+  final genteEGestaoRoute = GenteEGestaoRoutes.main;
+  final generoMainRoute = GeneroRoutes.main;
+  final generoRoute = GeneroRoutes.genero;
+
+  @override
+  Widget build(BuildContext context) {
+    return !user.acessos!.menuRh
+        ? Container()
+        : ExpansionTile(
+            controller: controller,
+            onExpansionChanged: (value) =>
+                value ? callback(ExpansionMenu.genteEGestao) : null,
+            leading: const Icon(Icons.groups),
+            title: const Text(
+              'Gente & Gestão',
+              style: TextStyle(fontWeight: FontWeight.w600),
+            ),
+            children: [
+              ExpansionTile(title: const Text('Colaborador'), children: [
+                ListTile(
+                  title: const Text('Gênero'),
+                  trailing: const Icon(Icons.keyboard_arrow_right),
+                  onTap: () => Navigator.of(context).popAndPushNamed(
+                      '$genteEGestaoRoute$generoMainRoute$generoRoute'),
+                )
+              ]),
+            ],
+          );
+  }
+}

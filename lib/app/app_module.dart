@@ -5,6 +5,9 @@ import 'package:autlog_erp_front/app/components/splash_screen.dart';
 import 'package:autlog_erp_front/app/financeiro/financeiro_module.dart';
 import 'package:autlog_erp_front/app/financeiro/middlewares/financeiro_guard.dart';
 import 'package:autlog_erp_front/app/financeiro/routes/financeiro_routes.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/gente_e_gestao_module.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/middlewares/gente_e_gestao_guard.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/routes/gente_e_gestao_routes.dart';
 import 'package:autlog_erp_front/app/home/domain/routes/home_routes.dart';
 import 'package:autlog_erp_front/app/home/home_module.dart';
 import 'package:autlog_erp_front/app/home/ui/not_found_page_screen.dart';
@@ -23,6 +26,9 @@ class AppModule extends Module {
         module: TIModule(), guards: [AuthGuard(), TIGuard()]);
     r.module(FinanceiroRoutes.main,
         module: FinanceiroModule(), guards: [AuthGuard(), FinanceiroGuard()]);
+    r.module(GenteEGestaoRoutes.main,
+        module: GenteEGestaoModule(),
+        guards: [AuthGuard(), GenteEGestaoGuard()]);
     r.wildcard(child: (_) => const NotFoundPageScreen());
   }
 }

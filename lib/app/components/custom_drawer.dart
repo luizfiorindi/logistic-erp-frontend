@@ -1,13 +1,14 @@
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
+import 'package:autlog_erp_front/app/auth/domain/routes/auth_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/ui/financeiro_menu.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/ui/gente_e_gestao_menu.dart';
 import 'package:autlog_erp_front/app/ti/ui/ti_menu.dart';
 import 'package:flutter/material.dart';
-
-import '../auth/domain/routes/auth_routes.dart';
 
 enum ExpansionMenu {
   financeiro,
   ti,
+  genteEGestao,
 }
 
 class CustomDrawer extends StatelessWidget {
@@ -16,13 +17,20 @@ class CustomDrawer extends StatelessWidget {
   final AuthUser user;
   final financeiroController = ExpansionTileController();
   final tiController = ExpansionTileController();
+  final genteEGestaoController = ExpansionTileController();
 
   void setCollapsedMenu(ExpansionMenu currentMenu) {
     switch (currentMenu) {
       case ExpansionMenu.financeiro:
         tiController.collapse();
+        genteEGestaoController.collapse();
         break;
       case ExpansionMenu.ti:
+        genteEGestaoController.collapse();
+        financeiroController.collapse();
+        break;
+      case ExpansionMenu.genteEGestao:
+        tiController.collapse();
         financeiroController.collapse();
         break;
     }
@@ -77,6 +85,11 @@ class CustomDrawer extends StatelessWidget {
           FinanceiroMenu(
             user: user,
             controller: financeiroController,
+            callback: setCollapsedMenu,
+          ),
+          GenteEGestaoMenu(
+            user: user,
+            controller: genteEGestaoController,
             callback: setCollapsedMenu,
           ),
           TIMenu(
