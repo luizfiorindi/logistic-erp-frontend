@@ -26,11 +26,11 @@ class _GeneroScreenState extends State<GeneroScreen> {
     consultarVariosGenero.setValue((ativos: ativos, desc: desc));
   }
 
-  void _onDelete(BuildContext context, int id) {
+  void _onDelete(BuildContext context, int id, String desc) {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Excluir Gênero'),
+        title: Text('Excluir: $desc'),
         content: const Text('Confirma a exclusão desse gênero?'),
         actions: [
           TextButton(
@@ -166,7 +166,8 @@ class _GeneroScreenState extends State<GeneroScreen> {
                                   detalhesRoute,
                                   arguments: genero,
                                 ),
-                                onDelete: () => _onDelete(context, genero.id),
+                                onDelete: () => _onDelete(context, genero.id,
+                                    genero.descricao.toString()),
                               );
                             },
                             separatorBuilder: (context, index) =>
@@ -187,7 +188,8 @@ class _GeneroScreenState extends State<GeneroScreen> {
                                   detalhesRoute,
                                   arguments: genero,
                                 ),
-                                onDelete: () => _onDelete(context, genero.id),
+                                onDelete: () => _onDelete(context, genero.id,
+                                    genero.descricao.toString()),
                               );
                             },
                             separatorBuilder: (context, index) =>
