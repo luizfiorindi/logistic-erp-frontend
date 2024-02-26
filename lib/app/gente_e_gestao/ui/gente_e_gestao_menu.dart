@@ -2,6 +2,7 @@ import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
 import 'package:autlog_erp_front/app/components/custom_drawer.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/genero/domain/routes/genero_routes.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/routes/gente_e_gestao_routes.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/tipo_conta/domain/routes/tipo_conta_routes.dart';
 import 'package:flutter/material.dart';
 
 class GenteEGestaoMenu extends StatelessWidget {
@@ -19,6 +20,8 @@ class GenteEGestaoMenu extends StatelessWidget {
   final genteEGestaoRoute = GenteEGestaoRoutes.main;
   final generoMainRoute = GeneroRoutes.main;
   final generoRoute = GeneroRoutes.genero;
+  final tipoContaMainRoute = TipoContaRoutes.main;
+  final tipoContaRoute = TipoContaRoutes.tipoConta;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +43,13 @@ class GenteEGestaoMenu extends StatelessWidget {
                   trailing: const Icon(Icons.keyboard_arrow_right),
                   onTap: () => Navigator.of(context).popAndPushNamed(
                       '$genteEGestaoRoute$generoMainRoute$generoRoute'),
-                )
+                ),
+                ListTile(
+                  title: const Text('Tipo de Conta'),
+                  trailing: const Icon(Icons.keyboard_arrow_right),
+                  onTap: () => Navigator.of(context).popAndPushNamed(
+                      '$genteEGestaoRoute$tipoContaMainRoute$tipoContaRoute'),
+                ),
               ]),
             ],
           );
