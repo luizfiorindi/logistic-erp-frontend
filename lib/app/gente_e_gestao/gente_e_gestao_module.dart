@@ -11,6 +11,10 @@ import 'package:autlog_erp_front/app/gente_e_gestao/tipo_conta/data/tipo_conta_r
 import 'package:autlog_erp_front/app/gente_e_gestao/tipo_conta/data/tipo_conta_repository_api.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/tipo_conta/domain/routes/tipo_conta_routes.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/tipo_conta/tipo_conta_module.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/tipo_salario/data/tipo_salario_repository.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/tipo_salario/data/tipo_salario_repository_api.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/tipo_salario/domain/routes/tipo_salario_routes.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/tipo_salario/tipo_salario_module.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 class GenteEGestaoModule extends Module {
@@ -22,6 +26,7 @@ class GenteEGestaoModule extends Module {
     i.add<GeneroRepository>(GeneroRepositoryAPI.new);
     i.add<TipoContaRepository>(TipoContaRepositoryAPI.new);
     i.add<StatusColaboradorRepository>(StatusColaboradorRepositoryAPI.new);
+    i.add<TipoSalarioRepository>(TipoSalarioRepositoryAPI.new);
   }
 
   @override
@@ -29,5 +34,6 @@ class GenteEGestaoModule extends Module {
     r.module(GeneroRoutes.main, module: GeneroModule());
     r.module(TipoContaRoutes.main, module: TipoContaModule());
     r.module(StatusColaboradorRoutes.main, module: StatusColaboradorModule());
+    r.module(TipoSalarioRoutes.main, module: TipoSalarioModule());
   }
 }
