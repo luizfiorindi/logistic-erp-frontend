@@ -4,6 +4,7 @@ import 'package:autlog_erp_front/app/gente_e_gestao/genero/domain/routes/genero_
 import 'package:autlog_erp_front/app/gente_e_gestao/routes/gente_e_gestao_routes.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/status_colaborador/domain/routes/status_colaborador_routes.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/tipo_conta/domain/routes/tipo_conta_routes.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/tipo_contrato/domain/routes/tipo_contrato_routes.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/tipo_salario/domain/routes/tipo_salario_routes.dart';
 import 'package:flutter/material.dart';
 
@@ -28,6 +29,8 @@ class GenteEGestaoMenu extends StatelessWidget {
   final statusColaboradorRoute = StatusColaboradorRoutes.statusColaborador;
   final tipoSalarioMainRoute = TipoSalarioRoutes.main;
   final tipoSalarioRoute = TipoSalarioRoutes.tipoSalario;
+  final tipoContratoMainRoute = TipoContratoRoutes.main;
+  final tipoContratoRoute = TipoContratoRoutes.tipoContrato;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +64,12 @@ class GenteEGestaoMenu extends StatelessWidget {
                   trailing: const Icon(Icons.keyboard_arrow_right),
                   onTap: () => Navigator.of(context).popAndPushNamed(
                       '$genteEGestaoRoute$tipoContaMainRoute$tipoContaRoute'),
+                ),
+                ListTile(
+                  title: const Text('Tipo de Contrato'),
+                  trailing: const Icon(Icons.keyboard_arrow_right),
+                  onTap: () => Navigator.of(context).popAndPushNamed(
+                      '$genteEGestaoRoute$tipoContratoMainRoute$tipoContratoRoute'),
                 ),
                 ListTile(
                   title: const Text('Tipo de Salário'),
