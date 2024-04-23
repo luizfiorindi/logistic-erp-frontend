@@ -1,5 +1,6 @@
 import 'package:autlog_erp_front/app/auth/data/models/auth_user.dart';
 import 'package:autlog_erp_front/app/components/custom_drawer.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/colaborador/domain/routes/colaborador_routes.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/genero/domain/routes/genero_routes.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/routes/gente_e_gestao_routes.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/status_colaborador/domain/routes/status_colaborador_routes.dart';
@@ -31,6 +32,8 @@ class GenteEGestaoMenu extends StatelessWidget {
   final tipoSalarioRoute = TipoSalarioRoutes.tipoSalario;
   final tipoContratoMainRoute = TipoContratoRoutes.main;
   final tipoContratoRoute = TipoContratoRoutes.tipoContrato;
+  final colaboradorMainRoute = ColaboradorRoutes.main;
+  final colaboradorRoute = ColaboradorRoutes.colaborador;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +50,12 @@ class GenteEGestaoMenu extends StatelessWidget {
             ),
             children: [
               ExpansionTile(title: const Text('Cadastros'), children: [
+                ListTile(
+                  title: const Text('Colaborador'),
+                  trailing: const Icon(Icons.keyboard_arrow_right),
+                  onTap: () => Navigator.of(context).popAndPushNamed(
+                      '$genteEGestaoRoute$colaboradorMainRoute$colaboradorRoute'),
+                ),
                 ListTile(
                   title: const Text('Gênero'),
                   trailing: const Icon(Icons.keyboard_arrow_right),

@@ -1,4 +1,8 @@
 import 'package:autlog_erp_front/app/core/core_module.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/colaborador/colaborador_module.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/colaborador/data/colaborador_repository.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/colaborador/data/colaborador_repository_api.dart';
+import 'package:autlog_erp_front/app/gente_e_gestao/colaborador/domain/routes/colaborador_routes.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/genero/data/genero_repository.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/genero/data/genero_repository_api.dart';
 import 'package:autlog_erp_front/app/gente_e_gestao/genero/domain/routes/genero_routes.dart';
@@ -32,6 +36,7 @@ class GenteEGestaoModule extends Module {
     i.add<StatusColaboradorRepository>(StatusColaboradorRepositoryAPI.new);
     i.add<TipoSalarioRepository>(TipoSalarioRepositoryAPI.new);
     i.add<TipoContratoRepository>(TipoContratoRepositoryAPI.new);
+    i.add<ColaboradorRepository>(ColaboradorRepositoryAPI.new);
   }
 
   @override
@@ -41,5 +46,6 @@ class GenteEGestaoModule extends Module {
     r.module(StatusColaboradorRoutes.main, module: StatusColaboradorModule());
     r.module(TipoSalarioRoutes.main, module: TipoSalarioModule());
     r.module(TipoContratoRoutes.main, module: TipoContratoModule());
+    r.module(ColaboradorRoutes.main, module: ColaboradorModule());
   }
 }
