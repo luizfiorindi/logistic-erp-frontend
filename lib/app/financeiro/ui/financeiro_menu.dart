@@ -7,7 +7,13 @@ import 'package:autlog_erp_front/app/financeiro/centro_custo/domain/routes/centr
 import 'package:autlog_erp_front/app/financeiro/conta_bancaria/domain/routes/conta_bancaria_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/plano_contas/domain/routes/plano_contas_routes.dart';
 import 'package:autlog_erp_front/app/financeiro/routes/financeiro_routes.dart';
+import 'package:autlog_erp_front/app/financeiro/status_contas_pagar/domain/routes/status_contas_pagar_routes.dart';
 import 'package:flutter/material.dart';
+
+enum FinanceiroMenus {
+  caixinha,
+  contasPagar,
+}
 
 class FinanceiroMenu extends StatelessWidget {
   FinanceiroMenu(
@@ -20,6 +26,7 @@ class FinanceiroMenu extends StatelessWidget {
   final ExpansionTileController controller;
   final Function callback;
 
+  //Routes
   final mainRoute = FinanceiroRoutes.main;
   final bancoMainRoute = BancoRoutes.main;
   final bancosRoute = BancoRoutes.bancos;
@@ -34,6 +41,23 @@ class FinanceiroMenu extends StatelessWidget {
   final caixinhaMainRoute = CaixinhaRoutes.main;
   final caixinhaConsultaRoute = CaixinhaRoutes.consultaCaixinha;
   final caixinhaLancamentoRoute = CaixinhaRoutes.lancamentoCaixinha;
+  final statusContasPagarMainRoute = StatusContasPagarRoutes.main;
+  final statusContasPagarRoute = StatusContasPagarRoutes.statusContasPagar;
+
+  //Expansion controllers
+  final caixinhaController = ExpansionTileController();
+  final contasPagarController = ExpansionTileController();
+
+  void _setCollapsedMenu(FinanceiroMenus currentMenu) {
+    switch (currentMenu) {
+      case FinanceiroMenus.caixinha:
+        contasPagarController.collapse();
+        break;
+      case FinanceiroMenus.contasPagar:
+        caixinhaController.collapse();
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,6 +99,9 @@ class FinanceiroMenu extends StatelessWidget {
               ),
               ExpansionTile(
                 title: const Text('Caixinha'),
+                controller: caixinhaController,
+                onExpansionChanged: (value) =>
+                    value ? _setCollapsedMenu(FinanceiroMenus.caixinha) : null,
                 children: [
                   ListTile(
                     title: const Text('Categoria Caixinha'),
@@ -93,6 +120,21 @@ class FinanceiroMenu extends StatelessWidget {
                     trailing: const Icon(Icons.keyboard_arrow_right),
                     onTap: () => Navigator.of(context).popAndPushNamed(
                         '$mainRoute$caixinhaMainRoute$caixinhaLancamentoRoute'),
+                  ),
+                ],
+              ),
+              ExpansionTile(
+                title: const Text('Contas a Pagar'),
+                controller: contasPagarController,
+                onExpansionChanged: (value) => value
+                    ? _setCollapsedMenu(FinanceiroMenus.contasPagar)
+                    : null,
+                children: [
+                  ListTile(
+                    title: const Text('Status Contas a Pagar'),
+                    trailing: const Icon(Icons.keyboard_arrow_right),
+                    onTap: () => Navigator.of(context).popAndPushNamed(
+                        '$mainRoute$statusContasPagarMainRoute$statusContasPagarRoute'),
                   ),
                 ],
               ),
