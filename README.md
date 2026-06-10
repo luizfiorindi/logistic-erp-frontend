@@ -1,3 +1,1 @@
-# autlog_erp_front
-
-Autlog ERP.
+MVP modulos RH e Financeiro
